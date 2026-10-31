@@ -1,0 +1,19 @@
+# NfC
+nfc.NfcServiceInitCount=0
+nfc.detectNfcServiceInitErr=true
+nfc.fccenpon.clf_rws=-1
+nfc.tempFeliCaLockCuzUimRmtLock=false
+nfc.tempFeliCaLockCuzUimUsrLock=false
+persist.NfcService.dbgflg=false
+persist.security.nfc.lockout=false
+
+# Clientdbase
+ro.com.google.clientidbase=android-sharp
+ro.com.google.clientidbase.am=android-softbank-jp
+
+# SHARP CHARGER
+ro.product.charger.sharp.use_legacy_libhealthd=true
+ro.product.charger.sharp.use_shchargerd_vib_ctl=true
+ro.product.charger.unplugged_shutdown_time=2000
+
+

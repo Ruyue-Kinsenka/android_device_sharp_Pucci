@@ -1,0 +1,15 @@
+//
+// Copyright (C) 2024 The Android Open Source Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "hardware/qcom/bootctrl",
+    ],
+}
+
+cc_library_shared {
+    name: "libldacBT_bco",
+}
