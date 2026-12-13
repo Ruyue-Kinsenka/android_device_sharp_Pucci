@@ -132,12 +132,21 @@ ro.vendor.extension_library=libqti-perfd-client.so
 vendor.iop.enable_uxe=1
 
 # RIL
-persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.data.profile_update=true
+persist.vendor.radio.apm_sim_not_pwdn=0
 persist.vendor.radio.custom_ecc=1
+persist.vendor.radio.force_on_dc=true
+persist.vendor.radio.hw_mbn_update=0
+persist.vendor.radio.mt_sms_ack=20
+persist.vendor.radio.no_cons_man_roam=1
 persist.vendor.radio.procedure_bytes=SKIP
 persist.vendor.radio.rat_on=combine
+persist.vendor.radio.rcv_dormancy_ind=on
+persist.vendor.radio.redir_party_num=1
+persist.vendor.radio.report_rstate=1
 persist.vendor.radio.sib16_support=1
-ro.telephony.default_network=22
+persist.vendor.radio.sw_mbn_update=1
+ro.telephony.default_network=9
 
 # USB
 vendor.usb.diag.func.name=diag
@@ -158,7 +167,3 @@ ro.vendor.display.ad.sdr_calib_data=/odm/etc/SDR_calib.cfg
 ro.vendor.display.cabl=0
 ro.vendor.display.sensortype=2
 
-# sh_featrue
-persist.sharp.glove.mode=0
-persist.sharp.high_report=1
-persist.sharp.displayrate=1

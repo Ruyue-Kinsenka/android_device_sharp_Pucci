@@ -214,3 +214,8 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_VENDOR_PROPERTY_NAMESPACE := true
 
+# Double-tap to wake (SHTPS LPWG)
+TARGET_TAP_TO_WAKE_NODE := /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+
+# Vendor AIDs (including vendor_nfc_uim for odm/bin/uimd)
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs

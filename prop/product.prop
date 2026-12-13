@@ -16,4 +16,7 @@ ro.product.charger.sharp.use_legacy_libhealthd=true
 ro.product.charger.sharp.use_shchargerd_vib_ctl=true
 ro.product.charger.unplugged_shutdown_time=2000
 
-
+# Sharp device/carrier identifiers (read by stock QCRIL)
+ro.sh.devd=se072
+ro.sh.devb=sb
+ro.sh_build.version.incremental=03.00.00

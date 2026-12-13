@@ -16,3 +16,6 @@ fpc_kpi                                                                         
 
 # Thermal
 sys.vendor.thermal.                                                                  u:object_r:thermal_engine_prop:s0
+
+# UIM hot-swap
+vendor.uim.                                                                          u:object_r:vendor_uim_prop:s0

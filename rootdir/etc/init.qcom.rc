@@ -1132,18 +1132,6 @@ service vendor.audio-hal /vendor/bin/hw/android.hardware.audio@2.0-service
     override
     disabled
     class hal
-
-# camera.qcom.so needs quad-float builtins (e.g. __lttf2) absent from VNDK
-service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provider@2.4-service_64
-    override
-    interface android.hardware.camera.provider@2.4::ICameraProvider legacy/0
-    class hal
-    user cameraserver
-    group audio camera input drmrpc
-    ioprio rt 4
-    capabilities SYS_NICE
-    task_profiles CameraServiceCapacity MaxPerformance
-    setenv LD_PRELOAD /vendor/lib64/libshim.so
     user audioserver
     # media gid needed for /dev/fm (radio) and for /data/misc/media (tee)
     group audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct oem_2901 wakelock
@@ -1157,6 +1145,18 @@ service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provid
     interface android.hardware.audio@5.0::IDevicesFactory default
     interface android.hardware.audio@4.0::IDevicesFactory default
     interface android.hardware.audio@2.0::IDevicesFactory default
+
+# camera.qcom.so needs quad-float builtins (e.g. __lttf2) absent from VNDK
+service vendor.camera-provider-2-4 /vendor/bin/hw/android.hardware.camera.provider@2.4-service_64
+    override
+    interface android.hardware.camera.provider@2.4::ICameraProvider legacy/0
+    class hal
+    user cameraserver
+    group audio camera input drmrpc
+    ioprio rt 4
+    capabilities SYS_NICE
+    task_profiles CameraServiceCapacity MaxPerformance
+    setenv LD_PRELOAD /vendor/lib64/libshim.so
 
 service vendor.contexthub-hal-1-0 /vendor/bin/hw/android.hardware.contexthub@1.0-service
     override
