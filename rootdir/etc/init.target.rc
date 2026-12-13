@@ -596,3 +596,6 @@ on boot
    chown cameraserver system /sys/module/cam_debug_util/parameters/camstatus
    chmod 664 /sys/module/cam_debug_util/parameters/camstatus
 # SHARP_EXTEND Camera Driver Add End
+
+on property:init.svc.ssrdump=restarting
+    stop ssrdump
