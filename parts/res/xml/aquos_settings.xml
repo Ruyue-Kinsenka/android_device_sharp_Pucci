@@ -32,6 +32,12 @@
             android:defaultValue="0"
             app:iconSpaceReserved="false" />
 
+        <Preference
+            android:key="veilview_custom_pick"
+            android:title="@string/veilview_custom_pick_title"
+            android:summary="@string/veilview_custom_pick_summary_empty"
+            app:iconSpaceReserved="false" />
+
         <ListPreference
             android:key="veilview_strength"
             android:title="@string/veilview_strength_title"

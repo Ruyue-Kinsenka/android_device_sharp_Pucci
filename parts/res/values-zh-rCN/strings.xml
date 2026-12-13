@@ -12,6 +12,11 @@
     <string name="veilview_summary">启用原厂 MDP 硬件 IGC 曲线与奇偶行相位编码防窥</string>
     <string name="veilview_pattern_title">防窥图案样式</string>
     <string name="veilview_strength_title">防窥强度</string>
+    <string name="veilview_custom_pick_title">选择自定义防窥花纹</string>
+    <string name="veilview_custom_pick_summary_empty">从相册或文件选择任意图片（小图自动平铺，大图居中适配）</string>
+    <string name="veilview_custom_pick_summary_set">当前自定义图片：%1$s（点击更换）</string>
+    <string name="veilview_custom_saved">已应用自定义防窥花纹：%1$s</string>
+    <string name="veilview_custom_failed">读取所选图片失败</string>
 
     <string name="touch_high_report_title">120 Hz 高触控采样率</string>
     <string name="touch_high_report_summary">提升滑动跟手度（略微增加功耗）</string>

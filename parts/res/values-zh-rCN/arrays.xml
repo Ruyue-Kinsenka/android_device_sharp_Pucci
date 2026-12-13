@@ -11,6 +11,7 @@
         <item>花纹 2（原厂双色横纹）</item>
         <item>花纹 3（原厂彩条拼贴）</item>
         <item>花纹 4（原厂网格）</item>
+        <item>自定义图片</item>
     </string-array>
 
     <string-array name="veilview_strength_entries">

@@ -35,8 +35,10 @@ class VeilViewService : Service(), SurfaceHolder.Callback {
     private var lastRotation = -1
     private var lastRenderedPattern = -1
     private var lastRenderedRot = -1
+    private var lastRenderedCustomVer = -1L
 
     private var cachedPatternIdx = -1
+    private var cachedCustomVer = -1L
     private var cachedPixels: IntArray? = null
     private var cachedPatW = 0
     private var cachedPatH = 0
@@ -154,7 +156,8 @@ class VeilViewService : Service(), SurfaceHolder.Callback {
         val rot = currentRotation()
         lastRotation = rot
 
-        val needDraw = forceRedraw || (patIdx != lastRenderedPattern) || (rot != lastRenderedRot)
+        val customVer = if (patIdx == AquosPrefs.PATTERN_CUSTOM) AquosPrefs.getCustomVeilVersion(this) else -1L
+        val needDraw = forceRedraw || (patIdx != lastRenderedPattern) || (rot != lastRenderedRot) || (customVer != lastRenderedCustomVer)
         if (needDraw) {
             if (!renderPattern(force = true)) {
                 Log.e(TAG, "Failed to render pattern before arming hardware; keeping normal mode")
@@ -318,22 +321,39 @@ class VeilViewService : Service(), SurfaceHolder.Callback {
     }
 
     private fun loadPatternPixels(patternIdx: Int): Triple<IntArray, Int, Int>? {
-        if (cachedPatternIdx == patternIdx && cachedPixels != null) {
-            return Triple(cachedPixels!!, cachedPatW, cachedPatH)
+        val customVer = if (patternIdx == AquosPrefs.PATTERN_CUSTOM) {
+            AquosPrefs.getCustomVeilVersion(this)
+        } else {
+            -1L
         }
-        val resId = when (patternIdx) {
-            1 -> R.raw.veil_pattern_02
-            2 -> R.raw.veil_pattern_03
-            3 -> R.raw.veil_pattern_04
-            else -> R.raw.veil_pattern_01
+        if (cachedPatternIdx == patternIdx && cachedCustomVer == customVer && cachedPixels != null) {
+            return Triple(cachedPixels!!, cachedPatW, cachedPatH)
         }
         val opts = BitmapFactory.Options().apply {
             inScaled = false
             inPreferredConfig = Bitmap.Config.ARGB_8888
         }
-        val bmp = resources.openRawResource(resId).use { stream ->
-            BitmapFactory.decodeStream(stream, null, opts)
-        } ?: return null
+        var bmp: Bitmap? = null
+        if (patternIdx == AquosPrefs.PATTERN_CUSTOM) {
+            val file = AquosPrefs.customVeilPatternFile(this)
+            if (file.exists() && file.length() > 0L) {
+                bmp = BitmapFactory.decodeFile(file.absolutePath, opts)
+            }
+            if (bmp == null) {
+                Log.w(TAG, "Custom VeilView image unavailable; falling back to stock Pattern 1")
+            }
+        }
+        if (bmp == null) {
+            val resId = when (patternIdx) {
+                1 -> R.raw.veil_pattern_02
+                2 -> R.raw.veil_pattern_03
+                3 -> R.raw.veil_pattern_04
+                else -> R.raw.veil_pattern_01
+            }
+            bmp = resources.openRawResource(resId).use { stream ->
+                BitmapFactory.decodeStream(stream, null, opts)
+            } ?: return null
+        }
 
         val w = bmp.width
         val h = bmp.height
@@ -342,6 +362,7 @@ class VeilViewService : Service(), SurfaceHolder.Callback {
         bmp.recycle()
 
         cachedPatternIdx = patternIdx
+        cachedCustomVer = customVer
         cachedPixels = pixels
         cachedPatW = w
         cachedPatH = h
@@ -353,13 +374,21 @@ class VeilViewService : Service(), SurfaceHolder.Callback {
         val surface = sv.holder.surface
         if (surface == null || !surface.isValid) return false
         val patIdx = AquosPrefs.getVeilViewPattern(this)
+        val customVer = if (patIdx == AquosPrefs.PATTERN_CUSTOM) {
+            AquosPrefs.getCustomVeilVersion(this)
+        } else {
+            -1L
+        }
         val rot = currentRotation()
-        if (!force && patIdx == lastRenderedPattern && rot == lastRenderedRot) return true
+        if (!force && patIdx == lastRenderedPattern && rot == lastRenderedRot && customVer == lastRenderedCustomVer) {
+            return true
+        }
         val (pixels, pw, ph) = loadPatternPixels(patIdx) ?: return false
         val ok = AquosNative.drawVeilViewSurface(surface, pixels, pw, ph, rot)
         if (ok) {
             lastRenderedPattern = patIdx
             lastRenderedRot = rot
+            lastRenderedCustomVer = customVer
         }
         return ok
     }

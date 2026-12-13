@@ -12,6 +12,11 @@
     <string name="veilview_summary">Hardware MDP IGC LUT + scanline-phase anti-peep filter</string>
     <string name="veilview_pattern_title">Privacy pattern</string>
     <string name="veilview_strength_title">Privacy strength</string>
+    <string name="veilview_custom_pick_title">Choose custom pattern image</string>
+    <string name="veilview_custom_pick_summary_empty">Pick any image from gallery/files (auto-tiled or fitted to NM2 grid)</string>
+    <string name="veilview_custom_pick_summary_set">Current custom image: %1$s (tap to replace)</string>
+    <string name="veilview_custom_saved">Custom VeilView pattern applied: %1$s</string>
+    <string name="veilview_custom_failed">Failed to load selected image</string>
 
     <string name="touch_high_report_title">120 Hz touch sampling</string>
     <string name="touch_high_report_summary">Faster touch response at the cost of slightly higher battery use</string>

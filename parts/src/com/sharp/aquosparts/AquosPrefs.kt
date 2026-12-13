@@ -1,6 +1,7 @@
 package com.sharp.aquosparts
 
 import android.content.Context
+import java.io.File
 import android.content.SharedPreferences
 import android.provider.Settings
 
@@ -16,6 +17,9 @@ object AquosPrefs {
     const val KEY_VEILVIEW_ENABLED = "veilview_enabled"
     const val KEY_VEILVIEW_PATTERN = "veilview_pattern"
     const val KEY_VEILVIEW_STRENGTH = "veilview_strength"
+    const val KEY_VEILVIEW_CUSTOM_PICK = "veilview_custom_pick"
+    const val KEY_VEILVIEW_CUSTOM_VER = "veilview_custom_ver"
+    const val KEY_VEILVIEW_CUSTOM_NAME = "veilview_custom_name"
     private const val KEY_SAVED_COLOR_MODE = "saved_color_mode"
 
     const val MODE_AUTO = "auto"
@@ -23,6 +27,7 @@ object AquosPrefs {
     const val MODE_60 = "60"
 
     const val DEFAULT_VEIL_PATTERN = 0
+    const val PATTERN_CUSTOM = 4
     const val DEFAULT_VEIL_STRENGTH = 1 // Standard (VeilViewMid = ModeID 21)
 
     fun prefs(context: Context): SharedPreferences {
@@ -128,12 +133,32 @@ object AquosPrefs {
 
     fun getVeilViewPattern(context: Context): Int =
         prefs(context).getString(KEY_VEILVIEW_PATTERN, DEFAULT_VEIL_PATTERN.toString())
-            ?.toIntOrNull()?.coerceIn(0, 3) ?: DEFAULT_VEIL_PATTERN
+            ?.toIntOrNull()?.coerceIn(0, PATTERN_CUSTOM) ?: DEFAULT_VEIL_PATTERN
 
     fun setVeilViewPattern(context: Context, pattern: Int) {
-        val p = pattern.coerceIn(0, 3)
+        val p = pattern.coerceIn(0, PATTERN_CUSTOM)
         prefs(context).edit().putString(KEY_VEILVIEW_PATTERN, p.toString()).apply()
         if (isVeilViewEnabled(context)) VeilViewService.sync(context)
+    }
+
+    fun customVeilPatternFile(context: Context): File =
+        File(context.createDeviceProtectedStorageContext().filesDir, "custom_veil_pattern.png")
+
+    fun hasCustomVeilPattern(context: Context): Boolean =
+        customVeilPatternFile(context).let { it.exists() && it.length() > 0L }
+
+    fun getCustomVeilVersion(context: Context): Long =
+        prefs(context).getLong(KEY_VEILVIEW_CUSTOM_VER, 0L)
+
+    fun getCustomVeilName(context: Context): String? =
+        prefs(context).getString(KEY_VEILVIEW_CUSTOM_NAME, null)
+
+    fun bumpCustomVeilVersion(context: Context, displayName: String) {
+        val next = getCustomVeilVersion(context) + 1L
+        prefs(context).edit()
+            .putLong(KEY_VEILVIEW_CUSTOM_VER, next)
+            .putString(KEY_VEILVIEW_CUSTOM_NAME, displayName)
+            .apply()
     }
 
     fun getVeilViewStrength(context: Context): Int =

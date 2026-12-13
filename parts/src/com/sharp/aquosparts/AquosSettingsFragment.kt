@@ -1,6 +1,10 @@
 package com.sharp.aquosparts
 
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.preference.Preference
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreference
@@ -15,7 +19,36 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
     private var homeGestureHapticPref: SwitchPreference? = null
     private var veilEnabledPref: SwitchPreference? = null
     private var veilPatternPref: ListPreference? = null
+    private var veilCustomPickPref: Preference? = null
     private var veilStrengthPref: ListPreference? = null
+
+    private val pickCustomPatternLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri == null || !isAdded) return@registerForActivityResult
+            val ctx = requireContext().applicationContext
+            Thread {
+                val (ok, name) = CustomVeilPatternHelper.importFromUri(ctx, uri)
+                activity?.runOnUiThread {
+                    if (!isAdded) return@runOnUiThread
+                    if (ok) {
+                        AquosPrefs.setVeilViewPattern(ctx, AquosPrefs.PATTERN_CUSTOM)
+                        veilPatternPref?.value = AquosPrefs.PATTERN_CUSTOM.toString()
+                        updateCustomPickSummary()
+                        Toast.makeText(
+                            requireContext(),
+                            getString(R.string.veilview_custom_saved, name),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            R.string.veilview_custom_failed,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }.start()
+        }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.setStorageDeviceProtected()
@@ -93,10 +126,24 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
             value = AquosPrefs.getVeilViewPattern(ctx).toString()
             summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
             setOnPreferenceChangeListener { _, newValue ->
-                AquosPrefs.setVeilViewPattern(ctx, (newValue as String).toInt())
+                val chosen = (newValue as String).toInt()
+                if (chosen == AquosPrefs.PATTERN_CUSTOM && !AquosPrefs.hasCustomVeilPattern(ctx)) {
+                    pickCustomPatternLauncher.launch(arrayOf("image/*"))
+                    false
+                } else {
+                    AquosPrefs.setVeilViewPattern(ctx, chosen)
+                    true
+                }
+            }
+        }
+
+        veilCustomPickPref = findPreference<Preference>(AquosPrefs.KEY_VEILVIEW_CUSTOM_PICK)?.apply {
+            setOnPreferenceClickListener {
+                pickCustomPatternLauncher.launch(arrayOf("image/*"))
                 true
             }
         }
+        updateCustomPickSummary()
 
         veilStrengthPref = findPreference<ListPreference>(AquosPrefs.KEY_VEILVIEW_STRENGTH)?.apply {
             value = AquosPrefs.getVeilViewStrength(ctx).toString()
@@ -124,11 +171,23 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
         FingerprintNavHal.ensureSyncedAsync(homeGest)
         val veilOn = AquosPrefs.isVeilViewEnabled(ctx)
         veilEnabledPref?.isChecked = veilOn
+        veilPatternPref?.value = AquosPrefs.getVeilViewPattern(ctx).toString()
         veilStrengthPref?.value = AquosPrefs.getVeilViewStrength(ctx).toString()
+        updateCustomPickSummary()
         updateVeilControlsState(veilOn)
         if (!veilOn) {
             val saved = AquosPrefs.getSavedNormalColorMode(ctx)
             Thread { DisplayColorHal.ensureNormalMode(saved) }.start()
+        }
+    }
+
+    private fun updateCustomPickSummary() {
+        val ctx = context ?: return
+        val name = AquosPrefs.getCustomVeilName(ctx)
+        veilCustomPickPref?.summary = if (AquosPrefs.hasCustomVeilPattern(ctx) && !name.isNullOrBlank()) {
+            getString(R.string.veilview_custom_pick_summary_set, name)
+        } else {
+            getString(R.string.veilview_custom_pick_summary_empty)
         }
     }
 
