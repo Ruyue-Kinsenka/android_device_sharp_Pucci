@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/aquos_settings_title">
+
+    <PreferenceCategory
+        android:title="@string/category_display_title"
+        app:iconSpaceReserved="false">
+
+        <ListPreference
+            android:key="refresh_rate"
+            android:title="@string/refresh_rate_title"
+            android:dialogTitle="@string/refresh_rate_title"
+            android:entries="@array/refresh_rate_entries"
+            android:entryValues="@array/refresh_rate_values"
+            android:defaultValue="auto"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="veilview_enabled"
+            android:title="@string/veilview_title"
+            android:summary="@string/veilview_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            android:key="veilview_pattern"
+            android:title="@string/veilview_pattern_title"
+            android:dialogTitle="@string/veilview_pattern_title"
+            android:entries="@array/veilview_pattern_entries"
+            android:entryValues="@array/veilview_pattern_values"
+            android:defaultValue="0"
+            app:iconSpaceReserved="false" />
+
+        <ListPreference
+            android:key="veilview_strength"
+            android:title="@string/veilview_strength_title"
+            android:dialogTitle="@string/veilview_strength_title"
+            android:entries="@array/veilview_strength_entries"
+            android:entryValues="@array/veilview_strength_values"
+            android:defaultValue="1"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/category_touch_title"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreference
+            android:key="touch_high_report"
+            android:title="@string/touch_high_report_title"
+            android:summary="@string/touch_high_report_summary"
+            android:defaultValue="true"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="glove_mode"
+            android:title="@string/glove_mode_title"
+            android:summary="@string/glove_mode_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="double_tap_wake"
+            android:title="@string/double_tap_wake_title"
+            android:summary="@string/double_tap_wake_summary"
+            android:defaultValue="false"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="home_key_gesture"
+            android:title="@string/home_gesture_title"
+            android:summary="@string/home_gesture_summary"
+            android:defaultValue="true"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="home_key_gesture_haptic"
+            android:title="@string/home_gesture_haptic_title"
+            android:summary="@string/home_gesture_haptic_summary"
+            android:defaultValue="true"
+            app:iconSpaceReserved="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

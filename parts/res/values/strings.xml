@@ -1,18 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources>
+    <string name="app_name">AQUOS Features</string>
+    <string name="aquos_settings_title">AQUOS Features</string>
+    <string name="aquos_settings_summary">IGZO refresh rate, hardware VeilView, and touch controls</string>
 
-    <!-- App Name -->
-    <string name="app_name">AQUOS Parts</string>
+    <string name="category_display_title">Display</string>
+    <string name="category_touch_title">Touch &amp; Interaction</string>
 
-     <!-- shdisp -->
-    <string name="shdisp_title">Display Refresh Rate</string>
-    <string name="shdisp_summary">Can get more smooth visual experience</string>
+    <string name="refresh_rate_title">IGZO refresh rate</string>
+    <string name="veilview_title">VeilView privacy screen</string>
+    <string name="veilview_summary">Hardware MDP IGC LUT + scanline-phase anti-peep filter</string>
+    <string name="veilview_pattern_title">Privacy pattern</string>
+    <string name="veilview_strength_title">Privacy strength</string>
 
-    <!-- shtps -->
-    <string name="shtps_title">シャープの大技</string>
-    <string name="shtps_hr_summary">Can get more silky touch experience but needs more power</string>
-    <string name="shtps_glove_summary">can touchscreen with gloves</string>
-    <string name="shtps_hr_title">High Report Mode</string>
-    <string name="shtps_glove_title">Glove Mode</string>
+    <string name="touch_high_report_title">120 Hz touch sampling</string>
+    <string name="touch_high_report_summary">Faster touch response at the cost of slightly higher battery use</string>
+    <string name="glove_mode_title">Glove mode</string>
+    <string name="glove_mode_summary">Increase touchscreen sensitivity for wearing gloves</string>
+    <string name="double_tap_wake_title">Double-tap to wake (SHTPS)</string>
+    <string name="double_tap_wake_summary">Wake display by double-tapping screen</string>
+    <string name="home_gesture_title">Home key gestures</string>
+    <string name="home_gesture_summary">Tap: Back · Hold: Home · Swipe Left/Right: Recents</string>
+    <string name="home_gesture_haptic_title">Home key gesture vibration</string>
+    <string name="home_gesture_haptic_summary">Vibrate when Home key gestures trigger</string>
 
+    <string name="qs_refresh_rate_label">Refresh rate</string>
+    <string name="qs_veilview_label">VeilView</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
 </resources>

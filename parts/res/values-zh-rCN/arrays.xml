@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="refresh_rate_entries">
+        <item>动态 60–120 Hz（官方自适应）</item>
+        <item>锁定 120 Hz</item>
+        <item>锁定 60 Hz</item>
+    </string-array>
+
+    <string-array name="veilview_pattern_entries">
+        <item>花纹 1（原厂经典菱格）</item>
+        <item>花纹 2（原厂双色横纹）</item>
+        <item>花纹 3（原厂彩条拼贴）</item>
+        <item>花纹 4（原厂网格）</item>
+    </string-array>
+
+    <string-array name="veilview_strength_entries">
+        <item>弱（轻度防窥）</item>
+        <item>标准（均衡清晰）</item>
+        <item>强（强效防窥）</item>
+    </string-array>
+</resources>

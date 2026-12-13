@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="refresh_rate_entries">
+        <item>Dynamic 60–120 Hz (AOSP Smooth Display)</item>
+        <item>Locked 120 Hz</item>
+        <item>Locked 60 Hz</item>
+    </string-array>
+    <string-array name="refresh_rate_values" translatable="false">
+        <item>auto</item>
+        <item>120</item>
+        <item>60</item>
+    </string-array>
+
+    <string-array name="veilview_pattern_entries">
+        <item>Pattern 1 (Stock Mosaic)</item>
+        <item>Pattern 2 (Stock Stripes)</item>
+        <item>Pattern 3 (Stock Patchwork)</item>
+        <item>Pattern 4 (Stock Grid)</item>
+    </string-array>
+    <string-array name="veilview_pattern_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="veilview_strength_entries">
+        <item>Weak (VeilViewWeak)</item>
+        <item>Standard (VeilViewMid)</item>
+        <item>Strong (VeilViewStrong)</item>
+    </string-array>
+    <string-array name="veilview_strength_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+</resources>

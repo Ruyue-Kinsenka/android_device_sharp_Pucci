@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources>
+    <string name="app_name">AQUOS 特性</string>
+    <string name="aquos_settings_title">AQUOS 特性</string>
+    <string name="aquos_settings_summary">IGZO 刷新率、原厂硬件防窥屏 (VeilView) 与触控增强</string>
 
-     <!-- shdisp -->
-    <string name="shdisp_title">高速显示</string>
-    <string name="shdisp_summary">可以提供更流畅的视觉体验</string>
+    <string name="category_display_title">屏幕显示</string>
+    <string name="category_touch_title">触控与交互</string>
 
-     <!-- shtps -->
-    <string name="shtps_hr_summary">可以提供120hz触控采样但是耗电增加</string>
-    <string name="shtps_glove_summary">可以带手套同时进行触摸操作</string>
-    <string name="shtps_hr_title">高采样率</string>
-    <string name="shtps_glove_title">手套模式</string>
+    <string name="refresh_rate_title">IGZO 屏幕刷新率</string>
+    <string name="veilview_title">防窥屏 (VeilView)</string>
+    <string name="veilview_summary">启用原厂 MDP 硬件 IGC 曲线与奇偶行相位编码防窥</string>
+    <string name="veilview_pattern_title">防窥图案样式</string>
+    <string name="veilview_strength_title">防窥强度</string>
 
+    <string name="touch_high_report_title">120 Hz 高触控采样率</string>
+    <string name="touch_high_report_summary">提升滑动跟手度（略微增加功耗）</string>
+    <string name="glove_mode_title">手套模式</string>
+    <string name="glove_mode_summary">提高触控灵敏度，方便佩戴手套操作</string>
+    <string name="double_tap_wake_title">双击亮屏（硬件触控）</string>
+    <string name="double_tap_wake_summary">息屏状态下双击屏幕唤醒</string>
+    <string name="home_gesture_title">主屏幕键手势导航</string>
+    <string name="home_gesture_summary">轻触返回 · 长按返回桌面 · 左右滑动切换多任务</string>
+    <string name="home_gesture_haptic_title">主屏幕键手势震动反馈</string>
+    <string name="home_gesture_haptic_summary">轻触、长按及左右滑动触发手势时提供短促震动反馈</string>
+
+    <string name="qs_refresh_rate_label">刷新率</string>
+    <string name="qs_veilview_label">防窥屏</string>
+    <string name="state_on">已开启</string>
+    <string name="state_off">已关闭</string>
 </resources>
