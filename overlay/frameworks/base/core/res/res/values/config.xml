@@ -873,7 +873,7 @@
     <!-- Maximum color temperature, in Kelvin, supported by Night display. -->
     <integer name="config_nightDisplayColorTemperatureMax">4500</integer>
 
-    <integer name="config_defaultRefreshRate">60</integer>
+    <integer name="config_defaultRefreshRate">0</integer>
 
     <!-- The default peak refresh rate. -->
     <integer name="config_defaultPeakRefreshRate">120</integer>
@@ -886,20 +886,11 @@
         <item>0:2:15</item> <!-- ID0:Fingerprint:Strong -->
     </string-array>
 
-    <!-- Indicates whether device has a power button fingerprint sensor. -->
-    <bool name="config_is_powerbutton_fps" translatable="false">true</bool>
+    <!-- The bounding path of the cutout region of the main built-in display.
+         Top waterdrop (152x108px) + bottom Home-button cutout (322x66px), from stock framework-res-pucci. -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -76,0 c 5.523,0 10,4.477 10,10 v 32 c 0,36.451 29.549,66 66,66 s 66,-29.549 66,-66 V 10 c 0,-5.523 4.477,-10 10,-10 Z @bottom M 161,0 L 161,-14.072 C 151.919,-44.784 123.905,-66 92,-66 H -92 C -124.34,-66 -152.354,-44.784 -161,-14.072 L -161,0 Z</string>
 
-    <!-- An array of arrays of side fingerprint sensor properties relative to each display.
-         Note: this value is temporary and is expected to be queried directly
-         from the HAL in the future. -->
-    <array name="config_sfps_sensor_props" translatable="false">
-        <item>@array/config_sfps_sensor_props_0</item>
-    </array>
+    <!-- Force the display cutout region of the main built-in display to black in software. -->
+    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
 
-    <array name="config_sfps_sensor_props_0" translatable="false">
-        <item>local:4630946745872645761</item>
-        <item>1430</item>
-        <item>1170</item>
-        <item>115</item>
-    </array>
 </resources>
