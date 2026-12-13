@@ -61,15 +61,16 @@ BOARD_KERNEL_CMDLINE := \
 	androidboot.hardware=qcom \
 	androidboot.selinux=permissive \
 	androidboot.usbcontroller=a600000.dwc3 \
-	console=ttyMSM0,115200n8 \
-	earlycon=msm_geni_serial,0xA84000 \
 	ehci-hcd.park=3 \
 	loop.max_part=7 \
 	lpm_levels.sleep_disabled=1 \
 	msm_rtb.filter=0x237 \
 	service_locator.enable=1 \
 	swiotlb=2048 \
-	video=vfb:640x400,bpp=32,memsize=3072000
+	video=vfb:640x400,bpp=32,memsize=3072000 \
+	androidboot.boot_devices=soc/1d84000.ufshc \
+	androidboot.init_fatal_reboot_target=recovery \
+	pucci_reboot_log=1
 
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
@@ -97,19 +98,33 @@ TARGET_OTA_ASSERT_DEVICE := Pucci
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
-BOARD_DTBOIMG_PARTITION_SIZE := 33554432
-BOARD_ODMIMAGE_PARTITION_SIZE := 536870912
-BOARD_PRODUCTIMAGE_PARTITION_SIZE := 1610612736
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2684354560
-BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
+BOARD_DTBOIMG_PARTITION_SIZE := 8388608
 BOARD_VBMETAIMAGE_PARTITION_SIZE := 65536
 
 BOARD_PUCCI_PARTITION_LIST := odm product system vendor
 BOARD_PARTITION_LIST := $(call to-upper, $(BOARD_PUCCI_PARTITION_LIST))
 $(foreach p, $(BOARD_PARTITION_LIST), $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := ext4))
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+
+# Dynamic partitions (retrofit) — super is carved out of the existing
+# odm/product/system/vendor physical partitions, GPT stays untouched.
+BOARD_SUPER_PARTITION_BLOCK_DEVICES := odm product system vendor
+BOARD_SUPER_PARTITION_METADATA_DEVICE := system
+BOARD_SUPER_PARTITION_ODM_DEVICE_SIZE := 536870912
+BOARD_SUPER_PARTITION_PRODUCT_DEVICE_SIZE := 1610612736
+BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 2684354560
+BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 1073741824
+BOARD_SUPER_PARTITION_SIZE := 5905580032
+
+BOARD_SUPER_PARTITION_GROUPS := sharp_dynamic_partitions
+BOARD_SHARP_DYNAMIC_PARTITIONS_PARTITION_LIST := odm product system system_ext vendor
+BOARD_SHARP_DYNAMIC_PARTITIONS_SIZE := 5901385728 # (BOARD_SUPER_PARTITION_SIZE - 4194304) 4MiB overhead
+
+BOARD_USES_METADATA_PARTITION := true
 
 TARGET_COPY_OUT_ODM := odm
 TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 
 # Prebuilt vendor
