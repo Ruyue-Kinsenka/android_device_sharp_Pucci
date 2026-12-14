@@ -1,0 +1,5 @@
+key 105 APP_SWITCH             VIRTUAL
+key 106 APP_SWITCH             VIRTUAL
+key 304 BACK                   VIRTUAL
+key 305 HOME                   VIRTUAL
+key 309 WAKEUP                 VIRTUAL

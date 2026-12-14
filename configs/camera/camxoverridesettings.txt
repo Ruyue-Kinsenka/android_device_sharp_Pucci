@@ -1,0 +1,8 @@
+logInfoMask=0xFFFFFFFF
+logVerboseMask=0xFFFFFFFF
+logEntryExitMask=0xFFFFFFFF
+logWarningMask=0xFFFFFFFF
+logErrorMask=0xFFFFFFFF
+logDebugMask=0xFFFFFFFF
+logPerfMask=0xFFFFFFFF
+systemLogEnable=TRUE
