@@ -1,7 +1,4 @@
 vendor_internal_prop(thermal_engine_prop)
-
 vendor_public_prop(vendor_fp_prop)
-
 vendor_public_prop(vendor_ro_camera_prop)
-
 vendor_public_prop(vendor_uim_prop)
