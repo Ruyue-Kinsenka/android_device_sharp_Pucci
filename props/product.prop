@@ -20,3 +20,6 @@ ro.product.charger.unplugged_shutdown_time=2000
 ro.sh.devd=se072
 ro.sh.devb=sb
 ro.sh_build.version.incremental=03.00.00
+
+# eBPF
+ro.bpf.kver_override=5.10.239
