@@ -4253,69 +4253,54 @@ case "$target" in
 #         ;;
 #        esac
 # Disable improveTouch Del-End
-	# Core control parameters
+	# Core control parameters (unthrottled from Sharp stock PowerSaving)
 	echo 2 > /sys/devices/system/cpu/cpu4/core_ctl/min_cpus
-	# SHARP_EXTEND PowerSaving Mod Start
-	#echo 60 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
-	echo 75 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
-	# SHARP_EXTEND PowerSaving Mod End
-	# SHARP_EXTEND PowerSaving Mod Start
-	#echo 30 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
-	echo 40 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
-	# SHARP_EXTEND PowerSaving Mod End
+	echo 50 > /sys/devices/system/cpu/cpu4/core_ctl/busy_up_thres
+	echo 25 > /sys/devices/system/cpu/cpu4/core_ctl/busy_down_thres
 	echo 100 > /sys/devices/system/cpu/cpu4/core_ctl/offline_delay_ms
 	echo 1 > /sys/devices/system/cpu/cpu4/core_ctl/is_big_cluster
 	echo 4 > /sys/devices/system/cpu/cpu4/core_ctl/task_thres
 
 	# Setting b.L scheduler parameters
-	echo 95 > /proc/sys/kernel/sched_upmigrate
-	echo 85 > /proc/sys/kernel/sched_downmigrate
-	echo 100 > /proc/sys/kernel/sched_group_upmigrate
-	echo 95 > /proc/sys/kernel/sched_group_downmigrate
+	echo 85 > /proc/sys/kernel/sched_upmigrate
+	echo 75 > /proc/sys/kernel/sched_downmigrate
+	echo 95 > /proc/sys/kernel/sched_group_upmigrate
+	echo 85 > /proc/sys/kernel/sched_group_downmigrate
 	echo 1 > /proc/sys/kernel/sched_walt_rotate_big_tasks
 
-	# configure governor settings for little cluster
+	# SchedTune foreground/top-app responsiveness
+	echo 1 > /dev/stune/top-app/schedtune.prefer_idle
+	echo 1 > /dev/stune/foreground/schedtune.prefer_idle
+	echo 5 > /dev/stune/top-app/schedtune.boost
+
+	# configure governor settings for little cluster (120Hz tuned)
 	echo "schedutil" > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
-	echo 0 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/rate_limit_us
-	# SHARP_EXTEND PowerSaving Add Start
-	echo 100 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load
-	# SHARP_EXTEND PowerSaving Add End
-	# SHARP_EXTEND PowerSaving Mod Start
-	#echo 1209600 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_freq
+	echo 500 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us
+	echo 20000 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us
+	echo 85 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load
 	echo 1516800 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_freq
-	# SHARP_EXTEND PowerSaving Mod End
 	echo 1 > /sys/devices/system/cpu/cpu0/cpufreq/schedutil/pl
-        echo 576000 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
+	echo 576000 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq
 
-	# configure governor settings for big cluster
+	# configure governor settings for big cluster (120Hz tuned)
 	echo "schedutil" > /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor
-	echo 0 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/rate_limit_us
-	echo 1574400 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_freq
+	echo 500 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/up_rate_limit_us
+	echo 20000 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/down_rate_limit_us
+	echo 85 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_load
+	echo 1766400 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/hispeed_freq
 	echo 1 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/pl
-	# SHARP_EXTEND PowerSaving Mod Start
-	#echo "0:1324800" > /sys/module/cpu_boost/parameters/input_boost_freq
-	#echo 120 > /sys/module/cpu_boost/parameters/input_boost_ms
-	echo "0:1324800 1:1324800 2:1324800 3:1324800 4:1363200 5:1363200 6:1363200 7:1363200" > /sys/module/cpu_boost/parameters/input_boost_freq
-	echo 500 > /sys/module/cpu_boost/parameters/input_boost_ms
-	# SHARP_EXTEND PowerSaving Mod End
-	# Limit the min frequency to 825MHz
-	echo 825000 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
-	# SHARP_EXTEND PowerSaving Add Start
-	echo -6 > /sys/devices/system/cpu/cpu4/sched_load_boost
-	echo -6 > /sys/devices/system/cpu/cpu5/sched_load_boost
-	echo -6 > /sys/devices/system/cpu/cpu6/sched_load_boost
-	echo -6 > /sys/devices/system/cpu/cpu7/sched_load_boost
-	# SHARP_EXTEND PowerSaving Add End
+	echo 825600 > /sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq
+	echo 0 > /sys/devices/system/cpu/cpu4/sched_load_boost
+	echo 0 > /sys/devices/system/cpu/cpu5/sched_load_boost
+	echo 0 > /sys/devices/system/cpu/cpu6/sched_load_boost
+	echo 0 > /sys/devices/system/cpu/cpu7/sched_load_boost
 
-        # Enable oom_reaper
-        echo 1 > /sys/module/lowmemorykiller/parameters/oom_reaper
-
-        # Enable bus-dcvs
-        for cpubw in /sys/class/devfreq/*qcom,cpubw*
+        # Enable bus-dcvs (supports both 4.19 native paths and 4.9 compat aliases)
+        for cpubw in /sys/class/devfreq/*qcom,cpu-cpu-llcc-bw*
         do
             echo "bw_hwmon" > $cpubw/governor
             echo 50 > $cpubw/polling_interval
-            echo "2288 4577 6500 8132 9155 10681" > $cpubw/bw_hwmon/mbps_zones
+            echo "2288 4577 6500 8132 9155 12298 14236" > $cpubw/bw_hwmon/mbps_zones
             echo 4 > $cpubw/bw_hwmon/sample_ms
             echo 50 > $cpubw/bw_hwmon/io_percent
             echo 20 > $cpubw/bw_hwmon/hist_memory
@@ -4325,7 +4310,7 @@ case "$target" in
             echo 1600 > $cpubw/bw_hwmon/idle_mbps
         done
 
-        for llccbw in /sys/class/devfreq/*qcom,llccbw*
+        for llccbw in /sys/class/devfreq/*qcom,cpu-llcc-ddr-bw*
         do
             echo "bw_hwmon" > $llccbw/governor
             echo 50 > $llccbw/polling_interval
@@ -4339,34 +4324,46 @@ case "$target" in
             echo 1600 > $llccbw/bw_hwmon/idle_mbps
         done
 
-	#Enable mem_latency governor for DDR scaling
-        for memlat in /sys/class/devfreq/*qcom,memlat-cpu*
-        do
-	echo "mem_latency" > $memlat/governor
-            echo 10 > $memlat/polling_interval
-            echo 400 > $memlat/mem_latency/ratio_ceil
-        done
-
-	#Enable mem_latency governor for L3 scaling
-        for memlat in /sys/class/devfreq/*qcom,l3-cpu*
+	# Enable mem_latency governor for DDR scaling
+        for memlat in /sys/class/devfreq/*qcom,cpu*-cpu-llcc-lat*
         do
             echo "mem_latency" > $memlat/governor
             echo 10 > $memlat/polling_interval
             echo 400 > $memlat/mem_latency/ratio_ceil
         done
 
-        #Enable userspace governor for L3 cdsp nodes
-        for l3cdsp in /sys/class/devfreq/*qcom,l3-cdsp*
+	# Enable mem_latency governor for L3 scaling
+        for memlat in /sys/class/devfreq/*qcom,cpu*-cpu-l3-lat*
+        do
+            echo "mem_latency" > $memlat/governor
+            echo 10 > $memlat/polling_interval
+            echo 400 > $memlat/mem_latency/ratio_ceil
+        done
+
+        # Enable userspace governor for L3 cdsp nodes
+        for l3cdsp in /sys/class/devfreq/*qcom,cdsp-cdsp-l3-lat*
         do
             echo "userspace" > $l3cdsp/governor
             chown -h system $l3cdsp/userspace/set_freq
         done
 
-	#Gold L3 ratio ceil
-        echo 4000 > /sys/class/devfreq/soc:qcom,l3-cpu4/mem_latency/ratio_ceil
+	# Gold L3 ratio ceil
+        echo 4000 > /sys/class/devfreq/17d41000.qcom,devfreq-l3:qcom,cpu4-cpu-l3-lat/mem_latency/ratio_ceil
 
-	echo "compute" > /sys/class/devfreq/soc:qcom,mincpubw/governor
-	echo 10 > /sys/class/devfreq/soc:qcom,mincpubw/polling_interval
+	# Enable compute governor for DDR latency floor
+        for latfloor in /sys/class/devfreq/*qcom,cpu*-cpu-ddr-latfloor*
+        do
+            echo "compute" > $latfloor/governor
+            echo 10 > $latfloor/polling_interval
+        done
+
+	# UFS I/O queue tuning
+        for blk in /sys/block/sd*
+        do
+            echo "deadline" > $blk/queue/scheduler
+            echo 0 > $blk/queue/iostats
+            echo 0 > $blk/queue/add_random
+        done
 
 	# cpuset parameters
         echo 0-3 > /dev/cpuset/background/cpus
@@ -4386,7 +4383,7 @@ case "$target" in
 	echo N > /sys/module/lpm_levels/L3/l3-dyn-ret/idle_enabled
         # Turn on sleep modes.
         echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
-	echo 100 > /proc/sys/vm/swappiness
+	echo 60 > /proc/sys/vm/swappiness
 	echo 120 > /proc/sys/vm/watermark_scale_factor
     ;;
 esac
