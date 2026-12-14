@@ -256,7 +256,6 @@ PRODUCT_PACKAGES += \
 
 # Dumpstate & CapabilityConfigStore
 PRODUCT_PACKAGES += \
-    android.hardware.dumpstate@1.0.vendor \
     vendor.qti.hardware.capabilityconfigstore@1.0.vendor
 
 # GNSS (prebuilt Sharp android.hardware.gnss@2.0-service-qti)
@@ -413,9 +412,8 @@ PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.1.vendor \
     android.hardware.health@1.0.vendor \
     android.hardware.health@2.0.vendor \
-    android.hardware.light@2.0.vendor \
+    android.hardware.lights-service.sharp \
     libcurl.vendor \
-    libdumpstateutil.vendor \
     libion.vendor \
     libpng.vendor \
     libpower.vendor \

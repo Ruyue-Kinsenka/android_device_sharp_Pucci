@@ -1,9 +1,9 @@
 <compatibility-matrix version="2.0" type="framework">
-    <hal format="hidl" optional="true">
+    <hal format="aidl" optional="true">
         <name>android.hardware.light</name>
-        <version>2.0</version>
+        <version>2</version>
         <interface>
-            <name>ILight</name>
+            <name>ILights</name>
             <instance>default</instance>
         </interface>
     </hal>
