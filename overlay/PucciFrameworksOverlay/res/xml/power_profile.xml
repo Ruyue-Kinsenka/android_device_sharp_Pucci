@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+**
+** Copyright 2009, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License")
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<device name="Android">
+    <item name="ambient.on.display0">88</item>
+    <item name="screen.on.display0">95</item>
+    <item name="screen.full.display0">450</item>
+    <item name="bluetooth.active">36</item>
+    <item name="bluetooth.on">2</item>
+    <item name="wifi.on">8</item>
+    <item name="wifi.active">160</item>
+    <item name="wifi.scan">166</item>
+    <item name="audio">37</item>
+    <item name="video">64</item>
+    <item name="camera.flashlight">118</item>
+    <item name="camera.avg">650</item>
+    <item name="gps.on">80</item>
+    <item name="radio.active">103</item>
+    <item name="radio.scanning">1</item>
+    <array name="radio.on">
+        <value>3</value>
+        <value>2</value>
+    </array>
+    <array name="cpu.clusters.cores">
+        <value>4</value>
+        <value>4</value>
+    </array>
+    <array name="cpu.core_speeds.cluster0">
+        <value>300000</value>
+        <value>403200</value>
+        <value>480000</value>
+        <value>576000</value>
+        <value>652800</value>
+        <value>748800</value>
+        <value>825600</value>
+        <value>902400</value>
+        <value>979200</value>
+        <value>1056000</value>
+        <value>1132800</value>
+        <value>1228800</value>
+        <value>1324800</value>
+        <value>1420800</value>
+        <value>1516800</value>
+        <value>1612800</value>
+        <value>1689600</value>
+        <value>1766400</value>
+    </array>
+    <array name="cpu.core_speeds.cluster1">
+        <value>825600</value>
+        <value>902400</value>
+        <value>979200</value>
+        <value>1056000</value>
+        <value>1132800</value>
+        <value>1209600</value>
+        <value>1286400</value>
+        <value>1363200</value>
+        <value>1459200</value>
+        <value>1536000</value>
+        <value>1612800</value>
+        <value>1689600</value>
+        <value>1766400</value>
+        <value>1843200</value>
+        <value>1920000</value>
+        <value>1996800</value>
+        <value>2092800</value>
+        <value>2169600</value>
+        <value>2246400</value>
+        <value>2323200</value>
+        <value>2400000</value>
+        <value>2476800</value>
+        <value>2553600</value>
+        <value>2649600</value>
+        <value>2803200</value>
+    </array>
+    <array name="cpu.core_power.cluster0">
+        <value>23</value>
+        <value>24.2</value>
+        <value>25.4</value>
+        <value>26.6</value>
+        <value>27.6</value>
+        <value>29.1</value>
+        <value>30.2</value>
+        <value>31.3</value>
+        <value>32.5</value>
+        <value>33.9</value>
+        <value>35.7</value>
+        <value>37.1</value>
+        <value>39.9</value>
+        <value>43.1</value>
+        <value>46.1</value>
+        <value>49.9</value>
+        <value>53.5</value>
+        <value>57.6</value>
+    </array>
+    <array name="cpu.core_power.cluster1">
+        <value>63.7</value>
+        <value>69.1</value>
+        <value>74.9</value>
+        <value>80.6</value>
+        <value>86.3</value>
+        <value>90.5</value>
+        <value>96</value>
+        <value>103</value>
+        <value>112.9</value>
+        <value>119.7</value>
+        <value>128.2</value>
+        <value>134.3</value>
+        <value>145.5</value>
+        <value>153.1</value>
+        <value>185.8</value>
+        <value>196.9</value>
+        <value>224.5</value>
+        <value>233.3</value>
+        <value>240.7</value>
+        <value>271.7</value>
+        <value>287.3</value>
+        <value>313.4</value>
+        <value>337.7</value>
+        <value>400.8</value>
+        <value>469.3</value>
+    </array>
+    <item name="cpu.suspend">5.6</item>
+    <item name="cpu.idle">5</item>
+    <item name="cpu.active">21.89</item>
+    <item name="battery.capacity">2500</item>
+    <array name="wifi.batchedscan">
+        <value>.0002</value>
+        <value>.002</value>
+        <value>.02</value>
+        <value>.2</value>
+        <value>2</value>
+    </array>
+</device>
