@@ -39,12 +39,6 @@ prebuilt_etc {
     vendor: true,
 }
 
-prebuilt_etc {
-    name: "init.qcom.factory.rc",
-    src: "etc/init.qcom.factory.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
 
 prebuilt_etc {
     name: "init.target.rc",
@@ -53,12 +47,6 @@ prebuilt_etc {
     vendor: true,
 }
 
-prebuilt_etc {
-    name: "shsub.rc",
-    src: "etc/shsub.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
 
 sh_binary {
     name: "init.class_main.sh",

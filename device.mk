@@ -149,9 +149,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom.ramdisk \
     init.recovery.qcom.rc \
     init.qcom.rc \
-    init.qcom.factory.rc \
     init.target.rc \
-    shsub.rc \
     ueventd.sharp.odm.rc \
     ueventd.sharp.vendor.rc \
     init.class_main.sh \
@@ -412,11 +410,18 @@ PRODUCT_PACKAGES += \
 # Vendor shared libraries required by prebuilt blobs (post-VNDK removal)
 PRODUCT_PACKAGES += \
     android.frameworks.sensorservice@1.0.vendor \
+    android.hardware.biometrics.fingerprint@2.1.vendor \
     android.hardware.health@1.0.vendor \
     android.hardware.health@2.0.vendor \
+    android.hardware.light@2.0.vendor \
     libcurl.vendor \
     libdumpstateutil.vendor \
     libion.vendor \
+    libpng.vendor \
     libpower.vendor \
     libsqlite.vendor \
-    libsysutils.vendor
+    libsysutils.vendor \
+    vendor.display.config@1.0.vendor \
+    vendor.display.config@1.3.vendor \
+    vendor.display.config@1.4.vendor \
+    vendor.qti.hardware.bluetooth_audio@2.0.vendor

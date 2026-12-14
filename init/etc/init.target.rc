@@ -26,8 +26,6 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 #
-import /vendor/etc/init/hw/logcat.rc
-import /vendor/etc/init/hw/shsub.rc
 
 on lkm-preload-done
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules pinctrl-wcd wcd-dsp-glink snd-soc-wcd-spi snd-soc-sdm845 mpq-adapter mpq-dmx-hw-plugin tspp cxd224x-i2c snfc_en sh_wlan_factory ml630q790_lib fpc1020_platform_tee proximity_checker shbatt_kerl shtps shhall
