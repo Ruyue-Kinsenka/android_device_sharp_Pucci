@@ -30,6 +30,7 @@ class Lights : public BnLights {
     std::mutex mLock;
     std::string mBacklightPath;
     int mMaxBrightness;
+    bool mMaxBrightnessRead;
     bool mHasRgb;
 
     HwLightState mBatteryState{};

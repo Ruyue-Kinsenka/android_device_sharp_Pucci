@@ -29,21 +29,24 @@ constexpr int32_t kLightIdNotifications = static_cast<int32_t>(LightType::NOTIFI
 constexpr int32_t kLightIdAttention = static_cast<int32_t>(LightType::ATTENTION);
 }  // namespace
 
-Lights::Lights() : mMaxBrightness(255), mHasRgb(false) {
-    if (access((std::string(kPanelBacklightDir) + "/brightness").c_str(), W_OK) == 0) {
+Lights::Lights() : mMaxBrightness(255), mMaxBrightnessRead(false), mHasRgb(false) {
+    if (access((std::string(kPanelBacklightDir) + "/brightness").c_str(), F_OK) == 0) {
         mBacklightPath = kPanelBacklightDir;
-    } else if (access((std::string(kFallbackBacklightDir) + "/brightness").c_str(), W_OK) == 0) {
+    } else if (access((std::string(kFallbackBacklightDir) + "/brightness").c_str(), F_OK) == 0) {
         mBacklightPath = kFallbackBacklightDir;
-    } else if (access((std::string(kLegacyBacklightDir) + "/brightness").c_str(), W_OK) == 0) {
+    } else if (access((std::string(kLegacyBacklightDir) + "/brightness").c_str(), F_OK) == 0) {
         mBacklightPath = kLegacyBacklightDir;
     }
     if (!mBacklightPath.empty()) {
-        mMaxBrightness = readInt(mBacklightPath + "/max_brightness", 255);
-        if (mMaxBrightness <= 0) mMaxBrightness = 255;
+        int val = readInt(mBacklightPath + "/max_brightness", -1);
+        if (val > 0) {
+            mMaxBrightness = val;
+            mMaxBrightnessRead = true;
+        }
     }
-    mHasRgb = (access((std::string(kRedLedDir) + "/brightness").c_str(), W_OK) == 0 &&
-               access((std::string(kGreenLedDir) + "/brightness").c_str(), W_OK) == 0 &&
-               access((std::string(kBlueLedDir) + "/brightness").c_str(), W_OK) == 0);
+    mHasRgb = (access((std::string(kRedLedDir) + "/brightness").c_str(), F_OK) == 0 &&
+               access((std::string(kGreenLedDir) + "/brightness").c_str(), F_OK) == 0 &&
+               access((std::string(kBlueLedDir) + "/brightness").c_str(), F_OK) == 0);
     LOG(INFO) << "Sharp Lights AIDL initialized: backlight=" << mBacklightPath
               << " max=" << mMaxBrightness << " rgb=" << mHasRgb;
 }
@@ -76,6 +79,13 @@ int Lights::readInt(const std::string& path, int fallback) {
 
 void Lights::setBacklight(const HwLightState& state) {
     if (mBacklightPath.empty()) return;
+    if (!mMaxBrightnessRead) {
+        int val = readInt(mBacklightPath + "/max_brightness", -1);
+        if (val > 0) {
+            mMaxBrightness = val;
+            mMaxBrightnessRead = true;
+        }
+    }
     uint32_t brightness = rgbToBrightness(state);
     uint32_t scaled = (brightness * static_cast<uint32_t>(mMaxBrightness)) / 255U;
     writeStr(mBacklightPath + "/brightness", std::to_string(scaled));
