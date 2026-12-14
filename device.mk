@@ -415,6 +415,7 @@ PRODUCT_PACKAGES += \
     android.hardware.lights-service.sharp \
     libcurl.vendor \
     libion.vendor \
+    libcamera_metadata.vendor \
     libpng.vendor \
     libpower.vendor \
     libsqlite.vendor \
