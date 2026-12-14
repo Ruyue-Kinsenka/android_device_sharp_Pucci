@@ -148,7 +148,6 @@ TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
 TARGET_USERIMAGES_USE_EXT4 := true
 
 # RenderScript
-OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
 
 # Security patch level
 VENDOR_SECURITY_PATCH := 2021-09-01
