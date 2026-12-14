@@ -86,7 +86,7 @@ TARGET_KERNEL_CONFIG := vendor/pucci_defconfig
 TARGET_KERNEL_SOURCE := kernel/sharp/sdm845-4.19
 
 TARGET_KERNEL_CLANG_COMPILE := true
-TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/kernel/linux-x86/clang-r416183b
+TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/linux-x86/clang-r416183b
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
 	HOST_LOADLIBES=-fuse-ld=lld \
 	LD=ld.lld AR=llvm-ar NM=llvm-nm \
