@@ -146,6 +146,7 @@ $(call soong_config_set_bool,QTI_GPT_UTILS,USE_BSG_FRAMEWORK,false)
 # Init, Fstab, and Ueventd
 PRODUCT_PACKAGES += \
     fstab.qcom \
+    fstab.qcom.ramdisk \
     init.recovery.qcom.rc \
     init.qcom.rc \
     init.qcom.factory.rc \
@@ -407,3 +408,15 @@ PRODUCT_COPY_FILES += \
 # Device-specific settings (pure AOSP SettingsLib)
 PRODUCT_PACKAGES += \
     AquosParts
+
+# Vendor shared libraries required by prebuilt blobs (post-VNDK removal)
+PRODUCT_PACKAGES += \
+    android.frameworks.sensorservice@1.0.vendor \
+    android.hardware.health@1.0.vendor \
+    android.hardware.health@2.0.vendor \
+    libcurl.vendor \
+    libdumpstateutil.vendor \
+    libion.vendor \
+    libpower.vendor \
+    libsqlite.vendor \
+    libsysutils.vendor
