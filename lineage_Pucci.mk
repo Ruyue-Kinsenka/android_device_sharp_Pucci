@@ -21,13 +21,3 @@ PRODUCT_BRAND := SHARP
 PRODUCT_MODEL := AQUOS R2 compact
 
 PRODUCT_GMS_CLIENTID_BASE := android-sharp
-
-# Lunaris-AOSP 16.2 build features
-WITH_GMS := true
-TARGET_BOOT_ANIMATION_RES := 1080
-SURFACE_FLINGER_BOOST := true
-$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
-$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
-
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lunaris.maintainer=Ginka
