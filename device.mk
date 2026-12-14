@@ -28,6 +28,9 @@ PRODUCT_SHIPPING_API_LEVEL := 28
 BOARD_SHIPPING_API_LEVEL := 29
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
+# Gralloc 2.0 / Mapper 2.1 support on Android 17 (LineageOS libui legacy_gralloc)
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
+
 # Display 120Hz / 60Hz IGZO refresh rate categories
 PRODUCT_VENDOR_PROPERTIES += \
     ro.surface_flinger.set_idle_timer_ms=80 \
@@ -424,3 +427,12 @@ PRODUCT_PACKAGES += \
     vendor.display.config@1.3.vendor \
     vendor.display.config@1.4.vendor \
     vendor.qti.hardware.bluetooth_audio@2.0.vendor
+
+# Compatibility shims and legacy VNDK libraries for prebuilt SDM845 blobs
+PRODUCT_PACKAGES += \
+    libcomparetf2_shim \
+    libhidlbase_shim \
+    libprotobuf-cpp-full-vendorcompat \
+    libprotobuf-cpp-full-3.9.1-vendorcompat \
+    libprotobuf-cpp-lite-v29 \
+    libtinyxml2-v34

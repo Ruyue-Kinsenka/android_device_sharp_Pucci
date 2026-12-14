@@ -86,6 +86,7 @@ persist.vendor.data.mode=concurrent
 ro.vendor.display.cabl=0
 vendor.display.enable_default_color_mode=0
 vendor.display.qdcm.mode_combine=1
+vendor.display.disable_inline_rotator=1
 
 # DRM
 drm.service.enabled=true
