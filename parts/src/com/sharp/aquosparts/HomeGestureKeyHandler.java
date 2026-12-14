@@ -9,16 +9,15 @@ import android.util.Log;
 import android.view.InputDevice;
 import android.view.KeyEvent;
 
-import com.android.internal.os.DeviceKeyHandler;
 
 /**
- * LineageOS DeviceKeyHandler loaded by PhoneWindowManager to provide instant,
+ * Pure AOSP haptic feedback helper for FPC1291 Home-key navigation gestures (uinput-fpc).
  * crisp haptic feedback on FPC1291 Home-key navigation gestures (uinput-fpc).
  *
  * Returns the original KeyEvent (pass-through) so PhoneWindowManager dispatches
  * BACK / HOME / APP_SWITCH / WAKEUP normally.
  */
-public class HomeGestureKeyHandler implements DeviceKeyHandler {
+public class HomeGestureKeyHandler {
     private static final String TAG = "AquosHomeKeyHandler";
     private static final String FPC_DEVICE_NAME = "uinput-fpc";
     private static final String FPC_WAKE_DEVICE_NAME = "fpc1020_wake";
@@ -53,7 +52,6 @@ public class HomeGestureKeyHandler implements DeviceKeyHandler {
                 + (mVibrator != null && mVibrator.hasVibrator()) + ")");
     }
 
-    @Override
     public KeyEvent handleKeyEvent(KeyEvent event) {
         if (event == null
                 || event.getAction() != KeyEvent.ACTION_DOWN
