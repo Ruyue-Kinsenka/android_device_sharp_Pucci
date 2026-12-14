@@ -152,13 +152,11 @@ PRODUCT_PACKAGES += \
     init.qcom.sdio.sh \
     init.qcom.sensors.sh \
     init.qcom.sh \
-    init.qcom.usb.sh \
     init.qti.chg_policy.sh \
     init.qti.fm.sh \
     init.qti.ims.sh \
     qca6234-service.sh \
-    logcat.rc \
-    init.qcom.usb.rc
+    logcat.rc
 
 # Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += \
@@ -411,11 +409,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
-# USB (AIDL QTI)
-PRODUCT_PACKAGES += \
-    android.hardware.usb-service.qti \
-    android.hardware.usb.gadget-service.qti \
-    usb_compositions.conf
+# USB (AIDL QTI - init.qcom.usb.{rc,sh} and android.hardware.usb-service.qti provided by vendor/qcom/opensource/usb)
 
 # Shim for missing symbols
 PRODUCT_PACKAGES += \
