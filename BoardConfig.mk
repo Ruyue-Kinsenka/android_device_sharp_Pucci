@@ -82,14 +82,15 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 
 BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
 TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_CONFIG := pucci_defconfig
-TARGET_KERNEL_SOURCE := kernel/sharp/msm-4.9
+TARGET_KERNEL_VERSION := 4.19
+TARGET_KERNEL_CONFIG := vendor/pucci_defconfig
+TARGET_KERNEL_SOURCE := kernel/sharp/sdm845-4.19
 
 TARGET_KERNEL_CLANG_COMPILE := true
-# fixdep links via HOSTCC without HOSTLDFLAGS; ld is not on the hermetic PATH,
-# so link host tools with ld.lld from the clang dir itself. HOST_LOADLIBES is
-# appended to host link commands only and is unused elsewhere in the kernel.
-TARGET_KERNEL_ADDITIONAL_FLAGS := HOST_LOADLIBES=-fuse-ld=lld
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+	HOST_LOADLIBES=-fuse-ld=lld \
+	LD=ld.lld AR=llvm-ar NM=llvm-nm \
+	OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip
 
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := Pucci
