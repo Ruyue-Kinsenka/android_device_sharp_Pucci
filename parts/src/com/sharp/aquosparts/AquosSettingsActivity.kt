@@ -10,7 +10,7 @@ class AquosSettingsActivity : CollapsingToolbarBaseActivity() {
             supportFragmentManager
                 .beginTransaction()
                 .replace(
-                    com.android.settingslib.widget.R.id.content_frame,
+                    com.android.settingslib.collapsingtoolbar.R.id.content_frame,
                     AquosSettingsFragment()
                 )
                 .commit()
