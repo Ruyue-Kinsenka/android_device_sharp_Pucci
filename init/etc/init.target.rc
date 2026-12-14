@@ -1,0 +1,605 @@
+# Copyright (c) 2013-2018, The Linux Foundation. All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are
+# met:
+#     * Redistributions of source code must retain the above copyright
+#       notice, this list of conditions and the following disclaimer.
+#     * Redistributions in binary form must reproduce the above
+#       copyright notice, this list of conditions and the following
+#       disclaimer in the documentation and/or other materials provided
+#       with the distribution.
+#     * Neither the name of The Linux Foundation nor the names of its
+#       contributors may be used to endorse or promote products derived
+#       from this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+# ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+# BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+# OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#
+#
+import /vendor/etc/init/hw/logcat.rc
+import /vendor/etc/init/hw/shsub.rc
+
+on lkm-preload-done
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules pinctrl-wcd wcd-dsp-glink snd-soc-wcd-spi snd-soc-sdm845 mpq-adapter mpq-dmx-hw-plugin tspp cxd224x-i2c snfc_en sh_wlan_factory ml630q790_lib fpc1020_platform_tee proximity_checker shbatt_kerl shtps shhall
+    chown system system /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+    chmod 0664 /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+    chown system system /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
+    chmod 0664 /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
+
+on early-init
+    write /proc/sys/kernel/sched_boost 1
+    mkdir /dsp 0771 media media
+    mkdir /firmware 0771 system system
+    mkdir /bt_firmware 0771 system system
+    symlink /data/tombstones /tombstones
+
+on init
+    write /dev/stune/foreground/schedtune.sched_boost_no_override 1
+    write /dev/stune/top-app/schedtune.sched_boost_no_override 1
+    write /dev/stune/schedtune.colocate 0
+    write /dev/stune/background/schedtune.colocate 0
+    write /dev/stune/system-background/schedtune.colocate 0
+    write /dev/stune/foreground/schedtune.colocate 0
+    write /dev/stune/top-app/schedtune.colocate 1
+# SHARP_EXTENDED for disabling AlarmBoot Start
+#   write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
+    write /sys/module/qpnp_rtc/parameters/poweron_alarm 0
+# SHARP_EXTENDED for disabling AlarmBoot End
+
+# SHARP_EXTEND for SSR Dump Start
+    # 0: spss, 1: venus, 2: ipa_fws, 3: kgsl-hyp, 4: lpass, 5: ssc, 6: turing, 7: mss
+    write /sys/bus/msm_subsys/devices/subsys0/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys1/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys2/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys3/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys4/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys5/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys6/restart_level RELATED
+    write /sys/bus/msm_subsys/devices/subsys7/restart_level RELATED
+    write /sys/module/subsystem_restart/parameters/enable_ramdumps 1
+# SHARP_EXTEND for SSR Dump End
+
+# Add a cpuset for the camera daemon
+# We want all cores for camera
+    mkdir /dev/cpuset/camera-daemon
+    write /dev/cpuset/camera-daemon/cpus 0-7
+    write /dev/cpuset/camera-daemon/mems 0
+    chown cameraserver cameraserver /dev/cpuset/camera-daemon
+    chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
+    chmod 0660 /dev/cpuset/camera-daemon/tasks
+
+on fs
+    wait /dev/block/platform/soc/1d84000.ufshc
+    symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
+    mount_all /vendor/etc/fstab.qcom
+    chown root system /mnt/vendor/persist
+    chmod 0771 /mnt/vendor/persist
+    swapon_all /vendor/etc/fstab.qcom
+# SHARP_EXTEND restorecon force option mod start
+    #restorecon_recursive /mnt/vendor/persist
+    restorecon_recursive /mnt/vendor/persist
+# SHARP_EXTEND restorecon force option mod end
+    mkdir /mnt/vendor/persist/data 0700 system system
+
+# SHARP_EXTEND filesystem mod start
+    chown system system /tombstones
+    chmod 0771 /tombstones
+
+    chown root root /durable
+    chmod 0711 /durable
+
+    chown system system /carrier
+    chmod 0771 /carrier
+    restorecon_recursive /carrier
+# SHARP_EXTEND filesystem mod end
+
+# SHARP_EXTEND For FOTA Start
+    chown root /fota
+    chmod 0770 /fota
+# SHARP_EXTEND For FOTA End
+
+    #for sharp battery
+    mkdir /durable/shpwr 0700 root root
+
+# SHARP_EXTEND DCM_Preinst for AllReset Start
+    mkdir /durable/allreset 0770 system system
+# SHARP_EXTEND DCM_Preinst for AllReset End
+
+on post-fs
+    # set RLIMIT_MEMLOCK to 64MB
+    setrlimit 8 67108864 67108864
+
+    write /dev/ipa 1
+
+    # Create the lost+found directories, so as to set context(prevent unlabeled).
+    mkdir /tombstones/lost+found 0770 root root
+    mkdir /durable/lost+found 0770 root root
+    mkdir /carrier/lost+found 0770 root root
+    restorecon_recursive /tombstones
+    restorecon_recursive /durable
+    restorecon_recursive /carrier
+
+    #for sharp battery
+    write /sys/module/shpwr_log/parameters/durable_shpwr_initialized 1
+
+# SHARP_EXTEND Kitting Add-Start
+    mkdir /kitting/lost+found 0770 root root
+# SHARP_EXTEND Kitting Add-End
+
+service sec_nvm /vendor/bin/sec_nvm
+    class core
+    user system
+    group system
+
+on post-fs-data
+    mkdir /data/tombstones 0771 system system
+    mkdir /tombstones/modem 0771 system system
+    mkdir /tombstones/lpass 0771 system system
+    mkdir /tombstones/wcnss 0771 system system
+    mkdir /tombstones/dsps 0771 system system
+    mkdir /data/vendor/hbtp 0750 system system
+    mkdir /data/vendor/nnhal 0700 system system
+# SHARP_EXTEND SHPA add Start
+    mkdir /mnt/vendor/persist/display 0770 system graphics
+    chmod 770 /mnt/vendor/persist/display
+# SHARP_EXTEND SHPA add End
+
+# SHARP_EXTEND Kitting Add-Start
+    mkdir /data/misc/kitting 0777 system system
+
+    chown system system /kitting
+    chmod 0775 /kitting
+    restorecon_recursive /kitting
+# SHARP_EXTEND Kitting Add-End
+
+# For cpusets initialize for Silver Only first and then Silver + Gold
+# Silver Only configuration cannot work with 0-7
+
+# SHARP_EXTEND For FOTA Start
+    mkdir /data/fota_sharp 0770 root 
+# SHARP_EXTEND For FOTA End
+
+# SHARP_EXTEND ROBODOCK Add-Start
+    chown root system /sys/class/power_supply/battery/input_suspend
+    chmod 0664 /sys/class/power_supply/battery/input_suspend
+# SHARP_EXTEND ROBODOCK Add-End
+
+# SHARP_EXTEND bugfix refs for QE92#189 start
+    setprop ro.crypto.volume.contents_mode "aes-256-xts"
+    setprop ro.crypto.volume.filenames_mode "aes-256-cts"
+# SHARP_EXTEND bugfix refs for QE92#189 end
+
+on boot
+    chown system system /sys/kernel/hbtp/display_pwr
+    chown system system /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+    chmod 0664 /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+    chown system system /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
+    chmod 0664 /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
+    start rmt_storage
+    start rfs_access
+    write /dev/cpuset/top-app/cpus 0-3
+    write /dev/cpuset/audio-app/cpus 1-2
+    write /dev/cpuset/foreground/cpus 0-3
+    write /dev/cpuset/foreground/boost/cpus 0-3
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/foreground/boost/cpus 0-7
+    write /dev/cpuset/background/cpus 0-7
+    write /dev/cpuset/system-background/cpus 0-7
+
+#USB controller configuration
+    setprop vendor.usb.rndis.func.name "gsi"
+    setprop vendor.usb.rmnet.func.name "gsi"
+    setprop vendor.usb.rmnet.inst.name "rmnet"
+    setprop vendor.usb.dpl.inst.name "dpl"
+    setprop vendor.usb.qdss.inst.name "qdss"
+    setprop vendor.usb.controller a600000.dwc3
+    setprop sys.usb.configfs 1
+
+on boot && property:persist.vendor.usb.controller.default=*
+    setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
+
+on property:vendor.usb.controller=*
+    setprop sys.usb.controller ${vendor.usb.controller}
+
+#Load WLAN driver
+    insmod /vendor/lib/modules/qca_cld3_wlan.ko
+
+# SHARP_EXTEND For SHPWR add Start
+   chown root system /sys/module/qpnp_smb2/parameters/param_dtv_limit_voltage
+# SHARP_EXTEND For SHPWR add End
+# SHARP_EXTEND SHDISP add start
+    chown system system /sys/class/leds/red/max_brightness
+    chown system system /sys/class/leds/red/blink
+    chown system system /sys/class/leds/red/duty_pcts
+    chown system system /sys/class/leds/red/lut_flags
+    chown system system /sys/class/leds/red/pause_hi
+    chown system system /sys/class/leds/red/pause_lo
+    chown system system /sys/class/leds/red/pwm_us
+    chown system system /sys/class/leds/red/ramp_step_ms
+    chown system system /sys/class/leds/red/start_idx
+    chown system system /sys/class/leds/green/max_brightness
+    chown system system /sys/class/leds/green/blink
+    chown system system /sys/class/leds/green/duty_pcts
+    chown system system /sys/class/leds/green/lut_flags
+    chown system system /sys/class/leds/green/pause_hi
+    chown system system /sys/class/leds/green/pause_lo
+    chown system system /sys/class/leds/green/pwm_us
+    chown system system /sys/class/leds/green/ramp_step_ms
+    chown system system /sys/class/leds/green/start_idx
+    chown system system /sys/class/leds/blue/max_brightness
+    chown system system /sys/class/leds/blue/blink
+    chown system system /sys/class/leds/blue/duty_pcts
+    chown system system /sys/class/leds/blue/lut_flags
+    chown system system /sys/class/leds/blue/pause_hi
+    chown system system /sys/class/leds/blue/pause_lo
+    chown system system /sys/class/leds/blue/pwm_us
+    chown system system /sys/class/leds/blue/ramp_step_ms
+    chown system system /sys/class/leds/blue/start_idx
+    chown system system /sys/class/leds/wled/curr_boost
+    chmod 644 /sys/class/leds/red/max_brightness
+    chmod 644 /sys/class/leds/green/max_brightness
+    chmod 644 /sys/class/leds/blue/max_brightness
+# SHARP_EXTEND SHDISP add end
+
+#start camera server as daemon
+#service qcamerasvr /system/bin/mm-qcamera-daemon
+#    class late_start
+#    user camera
+#    group camera system inet input graphics
+#pd-mapper
+service vendor.pd_mapper /vendor/bin/pd-mapper
+    class core
+    user system
+    group system net_raw
+
+#Peripheral manager
+service vendor.per_mgr /vendor/bin/pm-service
+    class core
+    user system
+    group system net_raw
+    ioprio rt 4
+
+service vendor.per_proxy /vendor/bin/pm-proxy
+    class core
+    user system
+    group system net_raw
+    disabled
+
+on property:init.svc.vendor.per_mgr=running
+    start vendor.per_proxy
+
+on property:sys.shutdown.requested=*
+    stop vendor.per_proxy
+
+on charger
+    wait /dev/block/by-name/durable
+    mount ext4 /dev/block/by-name/durable /durable nosuid nodev barrier=1
+
+    start vendor.power_off_alarm
+    setprop sys.usb.configfs 1
+    start thermal-engine
+
+    #for sharp battery
+    write /sys/module/qpnp_smb2/parameters/param_offcharge_mode 1
+    write /sys/module/shpwr_log/parameters/durable_shpwr_initialized 1
+
+    chown system system /sys/class/leds/red/brightness
+    chown system system /sys/class/leds/green/brightness
+    chown system system /sys/class/leds/blue/brightness
+
+## import cne init file
+#on post-fs
+#    export LD_PRELOAD /vendor/lib/libNimsWrap.so
+#
+
+on property:persist.vendor.usb.chgdisabled=1
+    write /sys/class/power_supply/battery/input_suspend 1
+
+on property:persist.vendor.usb.chgdisabled=0
+    write /sys/class/power_supply/battery/input_suspend 0
+
+on property:persist.vendor.shbatt.shutdowndisabled=1
+    write /sys/class/power_supply/battery/capacity 50
+
+#typec-charger safety features disable for sharp battery
+on property:persist.vendor.shbatt.safetydisabled=1
+    write /sys/module/qpnp_smb2/parameters/debug_usb_therm 25
+
+#typec-charger safety features enable for sharp battery
+on property:persist.vendor.shbatt.safetydisabled=0
+    write /sys/module/qpnp_smb2/parameters/debug_usb_therm 0
+
+service spdaemon /vendor/bin/spdaemon
+    class core
+    user system
+    group system
+
+service hdcp_srm /vendor/bin/hdcp_srm
+    class core
+    user system
+    group system
+
+#service qosmgrd /system/bin/qosmgr /system/etc/qosmgr_rules.xml
+#   user system
+#   group system
+#   disabled
+#
+service thermal-engine /system/vendor/bin/thermal-engine
+   class main
+   user root
+   socket thermal-send-client stream 0666 system system
+   socket thermal-recv-client stream 0660 system system
+   socket thermal-recv-passive-client stream 0666 system system
+   socket thermal-send-rule stream 0660 system system
+#SHARP_EXTEND Power-Saving add start
+#   group root
+   group root system
+   critical
+#SHARP_EXTEND Power-Saving add end
+
+#service security-check1 /sbin/security_boot_check system
+#    class core
+#    oneshot
+#
+#service security-check2 /sbin/security_boot_check recovery
+#    class core
+#    oneshot
+#
+#service time_daemon /system/vendor/bin/time_daemon
+#   class late_start
+#   user root
+#   group root
+
+#service audiod /vendor/bin/audiod
+#   class late_start
+#   user system
+#   group system
+#
+#service usf_tester /vendor/bin/usf_tester
+#    user system
+#    group system inet
+#    disabled
+#
+#service usf_epos /vendor/bin/usf_epos
+#    user system
+#    group system inet
+#    disabled
+#
+#service usf_gesture /vendor/bin/usf_gesture
+#    user system
+#    group system inet
+#    disabled
+#
+
+#service usf_sync_gesture /system/bin/usf_sync_gesture
+#    user system
+#    group system inet
+#    disabled
+#
+
+#service usf_p2p /system/bin/usf_p2p
+#    user system
+#    group system inet
+#    disabled
+#
+#service usf_hovering /vendor/bin/usf_hovering
+#    user system
+#    group system inet
+#    disabled
+#
+#service usf_proximity /system/bin/usf_proximity
+#    user system
+#    group system inet
+#    disabled
+#
+#service usf-post-boot /system/vendor/bin/sh /system/etc/usf_post_boot.sh
+#    class late_start
+#    user root
+#    disabled
+#    oneshot
+#
+#on property:init.svc.bootanim=stopped
+#    start usf-post-boot
+#
+#
+#on boot
+#    insmod /system/lib/modules/adsprpc.ko
+#    insmod /system/lib/modules/mhi.ko
+## access permission for secure touch
+#    chmod 0660 /sys/devices/f9966000.i2c/i2c-1/1-004a/secure_touch_enable
+#    chmod 0440 /sys/devices/f9966000.i2c/i2c-1/1-004a/secure_touch
+#    chmod 0660 /sys/devices/f9966000.i2c/i2c-1/1-0020/secure_touch_enable
+#    chmod 0440 /sys/devices/f9966000.i2c/i2c-1/1-0020/secure_touch
+#    chown system drmrpc /sys/devices/f9966000.i2c/i2c-1/1-004a/secure_touch_enable
+#    chown system drmrpc /sys/devices/f9966000.i2c/i2c-1/1-004a/secure_touch
+#    chown system drmrpc /sys/devices/f9966000.i2c/i2c-1/1-0020/secure_touch_enable
+#    chown system drmrpc /sys/devices/f9966000.i2c/i2c-1/1-0020/secure_touch
+#
+#
+#
+## imsqmidaemon starts with root and UID will be downgraded to RADIO.
+service vendor.imsqmidaemon /system/vendor/bin/imsqmidaemon
+    class main
+    user radio
+    socket ims_qmid stream 0660 system radio
+    group radio log diag
+
+# imsdatadaemon starts with root and UID will be downgraded to RADIO.
+service vendor.imsdatadaemon /system/vendor/bin/imsdatadaemon
+    class main
+    user radio
+    socket ims_datad stream 0660 system radio
+    group radio wifi inet log diag
+    disabled
+
+#service mdm_helper /system/bin/mdm_helper
+#    class core
+#    onrestart setprop ro.service.mdm_helper_restarted "true"
+#    disabled
+#
+#service mdm_helper_proxy /system/bin/mdm_helper_proxy
+#    class core
+#    disabled
+#
+#service mdm_launcher /system/bin/sh /init.mdm.sh
+#    class main
+#    oneshot
+#
+#service qcamerasvr /system/bin/mm-qcamera-daemon
+#    class late_start
+#    user camera
+#    group camera system inet input graphics
+#
+# Stop mdm_helper_proxy in case of shutdown
+#on property:sys.shutdown.requested=*
+#    stop mdm_helper_proxy
+#
+# Stop mdm_helper_proxy on APQ target
+#on property:ro.radio.noril=yes
+#    stop mdm_helper_proxy
+#
+#on property:persist.airplane.mode.pwr.svg=enabled
+#    setprop ro.mdm_helper_proxy_req false
+#
+#on property:init.svc.ril-daemon=running
+#    setprop ro.mdm_helper_proxy_req true
+#
+## Start mdm_helper_proxy
+#on property:ro.mdm_helper_proxy_req=true
+#    start mdm_helper_proxy
+#
+## QCA1530 SoC core detect
+#service gnss-detect /system/vendor/bin/gnss.qca1530.sh detect
+#   class core
+#   oneshot
+#
+## QCA1530 SoC late_start group trigger
+#service gnss-init /system/vendor/bin/gnss.qca1530.sh init
+#   class late_start
+#   oneshot
+#
+## QCA1530 SoC Service Daemon
+#service gnss-svcd /system/vendor/bin/gnss.qca1530.sh start
+#   class late_start
+#   user root
+#   group gps system qcom_diag diag log inet net_raw
+#   disabled
+
+service vendor.imsrcsservice /system/vendor/bin/imsrcsd
+    class main
+    user radio
+    group radio diag inet log wakelock
+
+on property:vendor.ims.QMI_DAEMON_STATUS=1
+    start vendor.imsdatadaemon
+
+# SHARP_EXTEND WLAN add start
+#on property:vold.decrypt=trigger_restart_framework
+#   start cnss_diag
+#
+#service cnss_diag /system/vendor/bin/cnss_diag -q -f -t HELIUM
+#   class main
+#   user system
+#   group system wifi inet sdcard_rw media_rw diag
+#   oneshot
+# SHARP_EXTEND WLAN add End
+
+service vendor.ims_rtp_daemon /system/vendor/bin/ims_rtp_daemon
+   class main
+   user radio
+   group radio inet log
+
+on property:vendor.ims.DATA_DAEMON_STATUS=1
+    restart vendor.ims_rtp_daemon
+
+service ppd /vendor/bin/mm-pp-dpps
+    class late_start
+    user system
+    group system graphics
+    socket pps stream 0660 system system
+    disabled
+
+on property:init.svc.vendor.hwcomposer-2-3=stopped
+    stop ppd
+
+on property:init.svc.vendor.hwcomposer-2-3=running
+    start ppd
+
+on property:init.svc.vendor.hwcomposer-2-3=restarting
+    stop ppd
+
+#service nqs /system/bin/nqs
+#    class late_start
+#    socket nqs_qsb_comm stream 660 system system
+#    user system
+#    group drmrpc
+#
+#service adsprpcd /system/vendor/bin/adsprpcd
+#   class main
+#   user media
+#   group media
+#
+##Start picture quality tuning service
+#service vqttoolservice /system/bin/vqttoolservice
+#    class late_start
+#    socket vqtss stream 0660 system system
+#    user system
+#    group system
+
+service hbtp /system/vendor/bin/hbtp_daemon
+     class main
+     user system
+     group system
+     capabilities SYS_NICE
+     disabled
+
+service energy-awareness /system/vendor/bin/energy-awareness
+    class main
+    user system
+    group system
+    oneshot
+
+# SHARP_EXTEND SHDISP add start
+service shdisp_process /odm/bin/shdisp_process
+    class main
+
+# SHARP_EXTEND SHDISP add end
+
+# SHARP_EXTEND SHPA add start
+on post-fs-data
+    mkdir /persist/display 0640 system graphics
+    mkdir /mnt/vendor/persist/display 0770 system graphics
+    chmod 770 /mnt/vendor/persist/display
+
+    copy /odm/etc/shpa/shpa.xml /data/vendor/display/qdcm_calib_data.tmp
+    chown system graphics /data/vendor/display/qdcm_calib_data.tmp
+    chmod 0664 /data/vendor/display/qdcm_calib_data.tmp
+
+service shpa_process /odm/bin/shpa_process
+    class hal
+    user root
+    oneshot
+    group graphics root system
+# SHARP_EXTEND SHPA add end
+
+# SHARP_EXTEND Camera Driver Add Start 
+on boot
+   chown cameraserver system /sys/module/cam_debug_util/parameters/camstatus
+   chmod 664 /sys/module/cam_debug_util/parameters/camstatus
+# SHARP_EXTEND Camera Driver Add End
+
+on property:init.svc.ssrdump=restarting
+    stop ssrdump
