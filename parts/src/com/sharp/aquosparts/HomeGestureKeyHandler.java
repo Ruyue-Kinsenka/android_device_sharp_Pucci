@@ -21,6 +21,7 @@ import com.android.internal.os.DeviceKeyHandler;
 public class HomeGestureKeyHandler implements DeviceKeyHandler {
     private static final String TAG = "AquosHomeKeyHandler";
     private static final String FPC_DEVICE_NAME = "uinput-fpc";
+    private static final String FPC_WAKE_DEVICE_NAME = "fpc1020_wake";
     public static final String SETTING_HAPTIC_ENABLED = "aquos_home_gesture_haptic";
 
     private static final int SCANCODE_SWIPE_LEFT = 105;
@@ -28,6 +29,7 @@ public class HomeGestureKeyHandler implements DeviceKeyHandler {
     private static final int SCANCODE_SINGLE_TAP = 304;
     private static final int SCANCODE_HOLD = 305;
     private static final int SCANCODE_WAKEUP = 309;
+    private static final int SCANCODE_WAKEUP_KERNEL = 143;
 
     // Distinct crisp durations (ms) tuned for PMI8998 linear vibrator
     private static final long VIBE_TAP_MS = 25L;
@@ -39,6 +41,7 @@ public class HomeGestureKeyHandler implements DeviceKeyHandler {
     private final Vibrator mVibrator;
     private final VibrationAttributes mTouchAttrs;
     private long mLastDownTime = -1L;
+    private long mLastWakeVibeTime = -1L;
 
     public HomeGestureKeyHandler(Context context) {
         mContext = context;
@@ -59,7 +62,11 @@ public class HomeGestureKeyHandler implements DeviceKeyHandler {
         }
 
         final InputDevice dev = event.getDevice();
-        if (dev == null || !FPC_DEVICE_NAME.equals(dev.getName())) {
+        if (dev == null) {
+            return event;
+        }
+        final String devName = dev.getName();
+        if (!FPC_DEVICE_NAME.equals(devName) && !FPC_WAKE_DEVICE_NAME.equals(devName)) {
             return event;
         }
 
@@ -76,6 +83,7 @@ public class HomeGestureKeyHandler implements DeviceKeyHandler {
                 durationMs = VIBE_SWIPE_MS;
                 break;
             case SCANCODE_WAKEUP:
+            case SCANCODE_WAKEUP_KERNEL:
                 durationMs = VIBE_WAKE_MS;
                 break;
             default:
@@ -89,6 +97,13 @@ public class HomeGestureKeyHandler implements DeviceKeyHandler {
             return event;
         }
         mLastDownTime = downTime;
+        final int scanCode = event.getScanCode();
+        if (scanCode == SCANCODE_WAKEUP || scanCode == SCANCODE_WAKEUP_KERNEL) {
+            if (mLastWakeVibeTime >= 0L && (downTime - mLastWakeVibeTime) < 500L) {
+                return event;
+            }
+            mLastWakeVibeTime = downTime;
+        }
 
         try {
             if (mVibrator != null && mVibrator.hasVibrator()) {

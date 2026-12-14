@@ -33,6 +33,8 @@ on lkm-preload-done
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules pinctrl-wcd wcd-dsp-glink snd-soc-wcd-spi snd-soc-sdm845 mpq-adapter mpq-dmx-hw-plugin tspp cxd224x-i2c snfc_en sh_wlan_factory ml630q790_lib fpc1020_platform_tee proximity_checker shbatt_kerl shtps shhall
     chown system system /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
     chmod 0664 /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+    chown system system /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
+    chmod 0664 /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
 
 on early-init
     write /proc/sys/kernel/sched_boost 1
@@ -181,6 +183,8 @@ on boot
     chown system system /sys/kernel/hbtp/display_pwr
     chown system system /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
     chmod 0664 /sys/kernel/shtps/shtpsif/lpwg_double_tap_enable
+    chown system system /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
+    chmod 0664 /sys/devices/platform/soc/soc:fpc1020/touch_wake_enable
     start rmt_storage
     start rfs_access
     write /dev/cpuset/top-app/cpus 0-3

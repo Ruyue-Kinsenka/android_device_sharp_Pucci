@@ -17,6 +17,7 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
     private var doubleTapPref: SwitchPreference? = null
     private var homeGesturePref: SwitchPreference? = null
     private var homeGestureHapticPref: SwitchPreference? = null
+    private var homeTouchWakePref: SwitchPreference? = null
     private var veilEnabledPref: SwitchPreference? = null
     private var veilPatternPref: ListPreference? = null
     private var veilCustomPickPref: Preference? = null
@@ -111,6 +112,14 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
             }
         }
 
+        homeTouchWakePref = findPreference<SwitchPreference>(AquosPrefs.KEY_HOME_TOUCH_WAKE)?.apply {
+            isChecked = AquosPrefs.isHomeTouchWakeEnabled(ctx)
+            setOnPreferenceChangeListener { _, newValue ->
+                AquosPrefs.setHomeTouchWakeEnabled(ctx, newValue as Boolean)
+                true
+            }
+        }
+
         veilEnabledPref = findPreference<SwitchPreference>(AquosPrefs.KEY_VEILVIEW_ENABLED)?.apply {
             isChecked = AquosPrefs.isVeilViewEnabled(ctx)
             setOnPreferenceChangeListener { _, newValue ->
@@ -168,6 +177,7 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
         homeGesturePref?.isChecked = homeGest
         homeGestureHapticPref?.isChecked = AquosPrefs.isHomeGestureHapticEnabled(ctx)
         homeGestureHapticPref?.isEnabled = homeGest
+        homeTouchWakePref?.isChecked = AquosPrefs.isHomeTouchWakeEnabled(ctx)
         FingerprintNavHal.ensureSyncedAsync(homeGest)
         val veilOn = AquosPrefs.isVeilViewEnabled(ctx)
         veilEnabledPref?.isChecked = veilOn

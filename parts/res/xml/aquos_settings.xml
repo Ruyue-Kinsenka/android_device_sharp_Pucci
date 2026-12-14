@@ -88,6 +88,13 @@
             android:defaultValue="true"
             app:iconSpaceReserved="false" />
 
+        <SwitchPreference
+            android:key="home_touch_wake"
+            android:title="@string/home_touch_wake_title"
+            android:summary="@string/home_touch_wake_summary"
+            android:defaultValue="true"
+            app:iconSpaceReserved="false" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

@@ -28,6 +28,8 @@
     <string name="home_gesture_summary">Tap: Back · Hold: Home · Swipe Left/Right: Recents</string>
     <string name="home_gesture_haptic_title">Home key gesture vibration</string>
     <string name="home_gesture_haptic_summary">Vibrate when Home key gestures trigger</string>
+    <string name="home_touch_wake_title">Touch Home sensor to wake</string>
+    <string name="home_touch_wake_summary">Wake the screen immediately by touching the fingerprint Home key while screen is off</string>
 
     <string name="qs_refresh_rate_label">Refresh rate</string>
     <string name="qs_veilview_label">VeilView</string>

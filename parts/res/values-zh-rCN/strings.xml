@@ -28,6 +28,8 @@
     <string name="home_gesture_summary">轻触返回 · 长按返回桌面 · 左右滑动切换多任务</string>
     <string name="home_gesture_haptic_title">主屏幕键手势震动反馈</string>
     <string name="home_gesture_haptic_summary">轻触、长按及左右滑动触发手势时提供短促震动反馈</string>
+    <string name="home_touch_wake_title">息屏轻触主屏幕键唤醒</string>
+    <string name="home_touch_wake_summary">息屏状态下轻触主屏幕指纹键直接点亮屏幕（等同按下电源键）</string>
 
     <string name="qs_refresh_rate_label">刷新率</string>
     <string name="qs_veilview_label">防窥屏</string>

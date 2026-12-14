@@ -14,6 +14,7 @@ object AquosPrefs {
     const val KEY_DOUBLE_TAP_WAKE = "double_tap_wake"
     const val KEY_HOME_GESTURE = "home_key_gesture"
     const val KEY_HOME_GESTURE_HAPTIC = "home_key_gesture_haptic"
+    const val KEY_HOME_TOUCH_WAKE = "home_touch_wake"
     const val KEY_VEILVIEW_ENABLED = "veilview_enabled"
     const val KEY_VEILVIEW_PATTERN = "veilview_pattern"
     const val KEY_VEILVIEW_STRENGTH = "veilview_strength"
@@ -123,6 +124,14 @@ object AquosPrefs {
         prefs(context).edit().putBoolean(KEY_HOME_GESTURE_HAPTIC, enable).apply()
     }
 
+    fun isHomeTouchWakeEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_HOME_TOUCH_WAKE, true)
+
+    fun setHomeTouchWakeEnabled(context: Context, enable: Boolean) {
+        prefs(context).edit().putBoolean(KEY_HOME_TOUCH_WAKE, enable).apply()
+        AquosNative.setHomeTouchWake(enable)
+    }
+
     fun isVeilViewEnabled(context: Context): Boolean =
         prefs(context).getBoolean(KEY_VEILVIEW_ENABLED, false)
 
@@ -184,6 +193,7 @@ object AquosPrefs {
         AquosNative.setTouchHighReport(isTouchHighReport(context))
         AquosNative.setGloveMode(isGloveMode(context))
         AquosNative.setDoubleTapWake(isDoubleTapWake(context))
+        AquosNative.setHomeTouchWake(isHomeTouchWakeEnabled(context))
         FingerprintNavHal.applyAsync(isHomeGestureEnabled(context), maxRetries = 10)
         if (isVeilViewEnabled(context)) {
             VeilViewService.sync(context)

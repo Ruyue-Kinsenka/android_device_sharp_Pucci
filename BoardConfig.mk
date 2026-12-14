@@ -52,10 +52,10 @@ TARGET_ENABLE_MEDIADRM_64 := true
 TARGET_USES_GRALLOC1 := true
 TARGET_USES_HWC2 := true
 TARGET_USES_ION := true
+NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 
 # Kernel
 BOARD_KERNEL_CMDLINE := \
-	adreno.nopreempt=1 \
 	androidboot.configfs=true \
 	androidboot.console=ttyMSM0 \
 	androidboot.hardware=qcom \
