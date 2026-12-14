@@ -33,7 +33,6 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 TARGET_2ND_CPU_VARIANT_RUNTIME := kryo385
 
-TARGET_USES_64_BIT_BINDER := true
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := Pucci
@@ -87,6 +86,7 @@ TARGET_KERNEL_CONFIG := vendor/pucci_defconfig
 TARGET_KERNEL_SOURCE := kernel/sharp/sdm845-4.19
 
 TARGET_KERNEL_CLANG_COMPILE := true
+TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/kernel/linux-x86/clang-r416183b
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
 	HOST_LOADLIBES=-fuse-ld=lld \
 	LD=ld.lld AR=llvm-ar NM=llvm-nm \
@@ -169,11 +169,11 @@ TARGET_ODM_PROP += $(DEVICE_PATH)/prop/odm.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/prop/vendor.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/prop/system_ext.prop
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/prop/product.prop
-#Vendor default.prop
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/prop/vendor_default.prop:vendor/default.prop
 
 # HIDL
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
+    hardware/qcom-caf/common/vendor_framework_compatibility_matrix_legacy.xml
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
 
@@ -203,7 +203,7 @@ TARGET_FWK_SUPPORTS_FULL_VALUEADDS := true
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # SELinux
-include device/qcom/sepolicy_vndr-legacy-um/SEPolicy.mk
+include device/qcom/sepolicy_vndr/SEPolicy.mk
 SELINUX_IGNORE_NEVERALLOWS := true
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
