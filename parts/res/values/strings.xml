@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AQUOS Features</string>
+    <string name="aquos_settings_title">AQUOS Features</string>
+    <string name="aquos_settings_summary">IGZO refresh rate, hardware VeilView, and touch controls</string>
+
+    <string name="category_display_title">Display</string>
+    <string name="category_touch_title">Touch &amp; Interaction</string>
+
+    <string name="refresh_rate_title">IGZO refresh rate</string>
+    <string name="veilview_title">VeilView privacy screen</string>
+    <string name="veilview_summary">Hardware MDP IGC LUT + scanline-phase anti-peep filter</string>
+    <string name="veilview_pattern_title">Privacy pattern</string>
+    <string name="veilview_strength_title">Privacy strength</string>
+    <string name="veilview_custom_pick_title">Choose custom pattern image</string>
+    <string name="veilview_custom_pick_summary_empty">Pick any image from gallery/files (auto-tiled or fitted to NM2 grid)</string>
+    <string name="veilview_custom_pick_summary_set">Current custom image: %1$s (tap to replace)</string>
+    <string name="veilview_custom_saved">Custom VeilView pattern applied: %1$s</string>
+    <string name="veilview_custom_failed">Failed to load selected image</string>
+
+    <string name="touch_high_report_title">120 Hz touch sampling</string>
+    <string name="touch_high_report_summary">Faster touch response at the cost of slightly higher battery use</string>
+    <string name="glove_mode_title">Glove mode</string>
+    <string name="glove_mode_summary">Increase touchscreen sensitivity for wearing gloves</string>
+    <string name="double_tap_wake_title">Double-tap to wake (SHTPS)</string>
+    <string name="double_tap_wake_summary">Wake display by double-tapping screen</string>
+    <string name="home_gesture_title">Home key gestures</string>
+    <string name="home_gesture_summary">Tap: Back · Hold: Home · Swipe Left/Right: Recents</string>
+    <string name="home_gesture_haptic_title">Home key gesture vibration</string>
+    <string name="home_gesture_haptic_summary">Vibrate when Home key gestures trigger</string>
+    <string name="home_touch_wake_title">Touch Home sensor to wake</string>
+    <string name="home_touch_wake_summary">Wake the screen immediately by touching the fingerprint Home key while screen is off</string>
+
+    <string name="qs_refresh_rate_label">Refresh rate</string>
+    <string name="qs_veilview_label">VeilView</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+</resources>
