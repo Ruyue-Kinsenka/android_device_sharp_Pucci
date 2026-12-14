@@ -1,0 +1,14 @@
+# Bluetooth
+bluetooth.device.default_name=AQUOS R2 compact
+
+# Camera
+camera.disable_zsl_mode=1
+vendor.camera.dual_camera=true
+
+# Display
+persist.sys.sf.color_mode=7
+persist.sys.sf.native_mode=2
+ro.vendor.display.ad=1
+ro.vendor.display.ad.hdr_calib_data=/odm/etc/HDR_calib.cfg
+ro.vendor.display.ad.sdr_calib_data=/odm/etc/SDR_calib.cfg
+ro.vendor.display.sensortype=2

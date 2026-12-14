@@ -1,7 +1,0 @@
-persist.radio.multisim.config=ssss
-persist.sys.disable_rescue=1
-ro.boot.wificountrycode=US
-ro.hardware.camera=sharp
-ro.vendor.qti.va_odm.support=1
-vendor.media.vpp.default.config=true
-vendor.media.vpp.enable=true

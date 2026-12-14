@@ -1,0 +1,5 @@
+# Camera
+ro.hardware.camera=sharp
+
+# Radio
+persist.radio.multisim.config=ssss

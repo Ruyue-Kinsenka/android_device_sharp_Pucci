@@ -1,0 +1,6 @@
+[
+  {
+    "repository": "android_device_sharp_sdm845-common",
+    "target_path": "device/sharp/sdm845-common"
+  }
+]
