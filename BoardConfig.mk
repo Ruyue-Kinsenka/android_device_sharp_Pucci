@@ -165,12 +165,17 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 # SELinux (QCOM CAF legacy-um + device rules)
+TARGET_USES_LOGDUMP_AS_METADATA := true
+
 ifneq ($(wildcard device/qcom/sepolicy_vndr-legacy-um/SEPolicy.mk),)
 include device/qcom/sepolicy_vndr-legacy-um/SEPolicy.mk
 else ifneq ($(wildcard device/qcom/sepolicy_vndr/SEPolicy.mk),)
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 endif
 SELINUX_IGNORE_NEVERALLOWS := true
+# Drop Qualcomm userdebug test app policy that adds platform-only coredomain in vendor sepolicy (A17 Treble check)
+BOARD_VENDOR_SEPOLICY_DIRS := $(filter-out device/qcom/sepolicy_vndr-legacy-um/legacy/vendor/test/mst_test_app,$(BOARD_VENDOR_SEPOLICY_DIRS))
+
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 PRODUCT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
