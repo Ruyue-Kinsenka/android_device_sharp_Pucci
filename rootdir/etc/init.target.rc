@@ -347,7 +347,7 @@ service thermal-engine /system/vendor/bin/thermal-engine
 #SHARP_EXTEND Power-Saving add start
 #   group root
    group root system
-   critical
+#   critical
 #SHARP_EXTEND Power-Saving add end
 
 #service security-check1 /sbin/security_boot_check system
