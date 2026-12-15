@@ -47,6 +47,11 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/qcom-caf/bootctrl \
     hardware/qcom-caf/common/libqti-perfd-client \
     hardware/qcom-caf/thermal \
+    hardware/qcom-caf/sdm845 \
+    vendor/qcom/opensource/dataservices \
+    vendor/qcom/opensource/display \
+    vendor/qcom/opensource/commonsys/display \
+    vendor/qcom/opensource/commonsys-intf/display \
     vendor/qcom/opensource/usb/etc
 
 # Runtime Resource Overlays (pure AOSP RRO APKs)
@@ -243,6 +248,9 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.3-service \
     android.hardware.graphics.mapper@2.0-impl-qti-display \
     gralloc.sdm845 \
+    libdisplaydebug \
+    libqdutils \
+    libqdMetaData \
     hwcomposer.qcom \
     libtinyxml \
     vendor.qti.hardware.display.allocator@1.0-service \
@@ -421,6 +429,9 @@ PRODUCT_PACKAGES += \
     libcamera_metadata.vendor \
     libpng.vendor \
     libpower.vendor \
+    libprocessgroup.vendor \
+    libdrm.vendor \
+    libaudioroute.vendor \
     libsqlite.vendor \
     libsysutils.vendor \
     vendor.display.config@1.0.vendor \
