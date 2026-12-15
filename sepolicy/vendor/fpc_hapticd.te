@@ -1,0 +1,19 @@
+type fpc_hapticd, domain;
+type fpc_hapticd_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(fpc_hapticd)
+
+# Talk to AIDL IVibrator service (servicemanager)
+binder_use(fpc_hapticd)
+hal_client_domain(fpc_hapticd, hal_vibrator)
+
+# Watch /dev/input/event* for uinput-fpc and fpc1020_wake
+allow fpc_hapticd input_device:dir r_dir_perms;
+allow fpc_hapticd input_device:chr_file { getattr ioctl open read };
+
+# Sysfs fallback for /sys/class/leds/vibrator
+allow fpc_hapticd sysfs_leds:dir search;
+allow fpc_hapticd sysfs_leds:file rw_file_perms;
+
+# Read AquosParts haptic toggle property
+get_prop(fpc_hapticd, vendor_aquos_prop)

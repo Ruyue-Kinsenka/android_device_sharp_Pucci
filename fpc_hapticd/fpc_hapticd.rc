@@ -1,0 +1,11 @@
+#
+# Copyright (C) 2026 Sharp AQUOS R2 Compact (Pucci) Open Source Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.fpc_hapticd /vendor/bin/fpc_hapticd
+    class late_start
+    user system
+    group system input
+    writepid /dev/cpuset/system-background/tasks

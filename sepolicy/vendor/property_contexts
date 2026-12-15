@@ -19,3 +19,6 @@ sys.vendor.thermal.                                                             
 
 # UIM hot-swap
 vendor.uim.                                                                          u:object_r:vendor_uim_prop:s0
+
+# AquosParts / fpc_hapticd
+persist.vendor.aquos.                                                                u:object_r:vendor_aquos_prop:s0

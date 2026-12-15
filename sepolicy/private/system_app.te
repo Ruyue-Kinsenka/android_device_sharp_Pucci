@@ -1,0 +1,2 @@
+# Allow AquosParts (system_app) to toggle persist.vendor.aquos.* properties
+set_prop(system_app, vendor_aquos_prop)

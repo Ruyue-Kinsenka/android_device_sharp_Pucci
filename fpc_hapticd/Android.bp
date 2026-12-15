@@ -1,0 +1,23 @@
+//
+// Copyright (C) 2026 Sharp AQUOS R2 Compact (Pucci) Open Source Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "fpc_hapticd",
+    vendor: true,
+    srcs: ["fpc_hapticd.cpp"],
+    init_rc: ["fpc_hapticd.rc"],
+    shared_libs: [
+        "android.hardware.vibrator-V2-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}

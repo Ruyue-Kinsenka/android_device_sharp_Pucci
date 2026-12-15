@@ -3,6 +3,7 @@ package com.sharp.aquosparts
 import android.content.Context
 import java.io.File
 import android.content.SharedPreferences
+import android.os.SystemProperties
 import android.provider.Settings
 
 object AquosPrefs {
@@ -115,6 +116,8 @@ object AquosPrefs {
             1
         ) != 0
 
+    private const val PROP_HOME_HAPTIC = "persist.vendor.aquos.home_haptic"
+
     fun setHomeGestureHapticEnabled(context: Context, enable: Boolean) {
         Settings.System.putInt(
             context.contentResolver,
@@ -122,6 +125,10 @@ object AquosPrefs {
             if (enable) 1 else 0
         )
         prefs(context).edit().putBoolean(KEY_HOME_GESTURE_HAPTIC, enable).apply()
+        try {
+            SystemProperties.set(PROP_HOME_HAPTIC, if (enable) "1" else "0")
+        } catch (_: Throwable) {
+        }
     }
 
     fun isHomeTouchWakeEnabled(context: Context): Boolean =
@@ -194,6 +201,10 @@ object AquosPrefs {
         AquosNative.setGloveMode(isGloveMode(context))
         AquosNative.setDoubleTapWake(isDoubleTapWake(context))
         AquosNative.setHomeTouchWake(isHomeTouchWakeEnabled(context))
+        try {
+            SystemProperties.set(PROP_HOME_HAPTIC, if (isHomeGestureHapticEnabled(context)) "1" else "0")
+        } catch (_: Throwable) {
+        }
         FingerprintNavHal.applyAsync(isHomeGestureEnabled(context), maxRetries = 10)
         if (isVeilViewEnabled(context)) {
             VeilViewService.sync(context)

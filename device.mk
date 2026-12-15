@@ -52,6 +52,8 @@ PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/display \
     vendor/qcom/opensource/commonsys/display \
     vendor/qcom/opensource/commonsys-intf/display \
+    hardware/qcom-caf/wlan \
+    hardware/qcom-caf/wlan/qcwcn \
     vendor/qcom/opensource/usb/etc
 
 # Runtime Resource Overlays (pure AOSP RRO APKs)
@@ -390,8 +392,15 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
-# Vibrator (AIDL QTI)
+# USB (QCOM opensource configfs init + AIDL IUsb HAL)
 PRODUCT_PACKAGES += \
+    android.hardware.usb-service.qti \
+    init.qcom.usb.rc \
+    init.qcom.usb.sh
+
+# Vibrator (AIDL QTI) & Pure AOSP FPC Home-key haptic daemon
+PRODUCT_PACKAGES += \
+    fpc_hapticd \
     vendor.qti.hardware.vibrator.service
 
 # Wi-Fi (AIDL) & Wi-Fi Display
