@@ -1,5 +1,2 @@
 # IMEI
 vendor_public_prop(deviceid_prop)
-
-# AquosParts / fpc_hapticd
-vendor_public_prop(vendor_aquos_prop)
